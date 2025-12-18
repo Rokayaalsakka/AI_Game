@@ -1,23 +1,30 @@
-import json
 import os
-import linecache
+import json
 
 USERS_DIR = "persistence/users"
 
-def ensure_users_dir():
-    os.makedirs(USERS_DIR, exist_ok=True)
+def get_user_folder(username):
+    """Returns the path to the specific player's folder."""
+    return os.path.join(USERS_DIR, username)
 
-def player_stats_path(username):
-    return f"{USERS_DIR}/{username}_playerstats.json"
-
-def pet_stats_path(username):
-    return f"{USERS_DIR}/{username}_petstats.json"
-
-def game_stats_path(username):
-    return f"{USERS_DIR}/{username}_gamestats.json"
+def ensure_user_setup(username):
+    """Creates the persistence/users folder and the player's specific sub-folder."""
+    user_path = get_user_folder(username)
+    os.makedirs(user_path, exist_ok=True)
+    return user_path
 
 def username_path(username):
-    return f"{USERS_DIR}/{username}_info.json"
+    return os.path.join(get_user_folder(username), "info.json")
+
+def player_stats_path(username):
+    return os.path.join(get_user_folder(username), "playerstats.json")
+
+def pet_stats_path(username):
+    return os.path.join(get_user_folder(username), "petstats.json")
+
+def game_stats_path(username):
+    return os.path.join(get_user_folder(username), "gamestats.json")
+
 
 def initial_player_stats():
     return {
@@ -46,32 +53,49 @@ def initial_game_state():
     }
 
 def user_exists(username):
-    ensure_users_dir()
-    return os.path.exists(player_stats_path(username))
+    # Check if the folder for this user already exists
+    return os.path.exists(get_user_folder(username))
 
-def signup_user(username,password):
-    ensure_users_dir()
+def signup_user(username, password):
+    # Strip whitespace and check if empty
+    username = username.strip()
+    if not username or not password: 
+        return False
+        
     if user_exists(username):
         return False
-    user_info = {"password": password}
     
-    with open(username_path(username), "w") as f:
-        json.dump(user_info, f, indent=4)
+    try:
+        # 1. Create the specific folder for the player
+        ensure_user_setup(username)
 
-    with open(player_stats_path(username), "w") as f:
-        json.dump(initial_player_stats(), f, indent=4)
+        # 2. Save the files inside that new folder
+        with open(username_path(username), "w") as f:
+            json.dump(password, f)
+            
+        with open(player_stats_path(username), "w") as f:
+            json.dump(initial_player_stats(), f)
 
-    with open(pet_stats_path(username), "w") as f:
-        json.dump(initial_pet_stats(), f, indent=4)
+        with open(pet_stats_path(username), "w") as f:
+            json.dump(initial_pet_stats(), f, indent=4)
 
-    with open(game_stats_path(username), "w") as f:
-        json.dump(initial_game_state(), f, indent=4)
-
-    return True
+        with open(game_stats_path(username), "w") as f:
+            json.dump(initial_game_state(), f, indent=4)
+        return True
+    except Exception as e:
+        print(f"Signup error: {e}")
+        return False
 
 def login_user(username, password):
-    if not user_exists(username):
+    username = username.strip()
+    # If username is empty or doesn't exist, stop immediately
+    if not username or not user_exists(username):
         return False
-    with open(username_path(username), "r") as f:
-        stored_password = json.load(f)
-    return stored_password == password
+    
+    try:
+        with open(username_path(username), "r") as f:
+            stored_password = json.load(f)
+        return stored_password == password
+    except (FileNotFoundError, json.JSONDecodeError):
+        # If the file is missing or corrupted, treat as wrong details
+        return False
