@@ -1,5 +1,6 @@
 import json
 import os
+import linecache
 
 USERS_DIR = "persistence/users"
 
@@ -14,6 +15,9 @@ def pet_stats_path(username):
 
 def game_stats_path(username):
     return f"{USERS_DIR}/{username}_gamestats.json"
+
+def username_path(username):
+    return f"{USERS_DIR}/{username}_info.json"
 
 def initial_player_stats():
     return {
@@ -45,11 +49,15 @@ def user_exists(username):
     ensure_users_dir()
     return os.path.exists(player_stats_path(username))
 
-def signup_user(username):
+def signup_user(username,password):
     ensure_users_dir()
-
     if user_exists(username):
         return False
+    user_info = {"password": password}
+    
+    with open(username_path(username), "w") as f:
+        json.dump(user_info, f, indent=4)
+
     with open(player_stats_path(username), "w") as f:
         json.dump(initial_player_stats(), f, indent=4)
 
@@ -61,5 +69,9 @@ def signup_user(username):
 
     return True
 
-def login_user(username):
-    return user_exists(username)
+def login_user(username, password):
+    if not user_exists(username):
+        return False
+    with open(username_path(username), "r") as f:
+        stored_password = json.load(f)
+    return stored_password == password
