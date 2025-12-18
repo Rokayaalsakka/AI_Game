@@ -1,5 +1,9 @@
 import pygame
 import os
+from pets.bfs import BFSPet
+from graphs.graph import Graph
+from pets.PetRecommendations import PetRecommendations
+from stats.stats_manager import StatsManager
 
 # 1. PATH SETUP (Adjusted to look in the root folder)
 SCRIPT_DIR = os.path.dirname(__file__)
@@ -17,7 +21,11 @@ PET_STAND_PATH = os.path.join(GUI_DIR, 'Utilities', '1.png')
 PET_TALK_PATH  = os.path.join(GUI_DIR, 'Utilities', '2.png')
 SPEECH_BOX_PATH = os.path.join(GUI_DIR, 'Utilities', 'MessageBox.png')
 
-
+stats_manager = StatsManager()
+graph = Graph()
+graph.load_from_json("maps/map1.json")
+bfs_pet = BFSPet(graph, stats_manager)
+bfs_pet.graph = graph
 
 
 
@@ -178,6 +186,20 @@ def start_game():
         for i, l in enumerate(lines):
             txt = font.render(l, True, (30, 30, 30))
             surface.blit(txt, (x + padding + 30, y + padding + 30 + i * 24))
+    def get_current_node(player_pos, graph):
+        closest_node = None
+        min_dist = float("inf")
+
+        for node_id, data in graph.nodes.items():
+            dx = player_pos.x - data["x"]
+            dy = player_pos.y - data["y"]
+            dist = dx * dx + dy * dy  # squared distance
+
+            if dist < min_dist:
+                min_dist = dist
+                closest_node = node_id
+
+        return closest_node
 
 
     # ---------------- MAIN LOOP ----------------
@@ -217,15 +239,19 @@ def start_game():
             if is_walkable(next_pos.x, next_pos.y):
                 player_pos = next_pos
                 is_moving = True
+        
+        current_node = get_current_node(player_pos, graph)
+        goal = graph.goal
 
         # ---- PET STATE ----
         if is_moving:
             pet_current = pet_standing
-            pet_message = "Keep walking!"
+            pet_message = None
         else:
             pet_current = pet_talking
-            pet_message = "Try using sidewalks and crosswalks to move safely."
+            pet_message = PetRecommendations.next_step_recommendation(bfs_pet, graph, current_node, goal)
 
+ 
         # -------- MUSIC & FLASH --------
         if is_moving:
             if music_loaded and not music_is_playing:
