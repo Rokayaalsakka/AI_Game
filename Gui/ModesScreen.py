@@ -27,7 +27,7 @@ def modes_screen():
 
     # ---------- LOAD BACKGROUND ----------
     try:
-        bg_path = os.path.join("Gui", "Utilities", "background.png")
+        bg_path = os.path.join("Gui", "Utilities", "ModesBackground.png")
         bg_image = pygame.transform.scale(pygame.image.load(bg_path).convert_alpha(), (WIDTH, HEIGHT))
     except:
         print("Background not found, using plain color")
