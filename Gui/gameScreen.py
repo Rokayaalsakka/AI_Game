@@ -1,5 +1,6 @@
 import pygame
 import os
+import time
 from pets.bfs import BFSPet
 from graphs.graph import Graph
 from pets.PetRecommendations import PetRecommendations
@@ -53,7 +54,10 @@ def start_game(username, map_file, mode):
     map_path = os.path.join(BASE_DIR, map_file)
     graph.load_from_json(map_path)
 
+    start_time = time.time()                # <-- Track start time
+    current_pet_name = "BFS Pet"           # <-- Pet name to track stats
     bfs_pet = BFSPet(graph, stats_manager)
+
     # ---------------- SCREEN ----------------
     screen_width, screen_height = 1200, 650
     main_screen = pygame.display.set_mode((screen_width, screen_height))
@@ -62,7 +66,6 @@ def start_game(username, map_file, mode):
 
     font = pygame.font.SysFont("Arial", 24, bold=True)
     coord_font = pygame.font.SysFont("Courier New", 30, bold=True)
-  
 
     # ---------------- VIEWPORT ----------------
     view_w, view_h = 600, 500
@@ -79,9 +82,6 @@ def start_game(username, map_file, mode):
     speech_box_img = pygame.transform.scale(speech_box_img, (350,200))
     back_btn_rect = pygame.Rect(20, screen_height - 60, 120, 50)
 
-
-
-    
     # ---------------- ASSETS ----------------
     zoom_factor = 1
 
@@ -101,12 +101,6 @@ def start_game(username, map_file, mode):
 
     world_w, world_h = map_img.get_size()
 
-    # ---------------- WALKABLE COLORS ----------------
-    WALKABLE_COLORS = {
-        (76, 77, 77),     # #4c4d4d
-        (224, 217, 203)   # #e0d9cb
-    }
-
     def load_pet_img(path):
         img = pygame.image.load(path).convert_alpha()
         return pygame.transform.scale(img, (200, 200))
@@ -118,7 +112,6 @@ def start_game(username, map_file, mode):
     pet_width  = pet_current.get_width()
     pet_height = pet_current.get_height()
 
-
     def is_walkable(world_x, world_y):
         map_x = int(world_x / zoom_factor)
         map_y = int(world_y / zoom_factor)
@@ -128,12 +121,10 @@ def start_game(username, map_file, mode):
 
         r, g, b = img.get_at((map_x, map_y))[:3]
 
-        # ---- RULE 1: Gray road (asphalt)
         gray_tolerance = 18
         if abs(r - g) <= gray_tolerance and abs(r - b) <= gray_tolerance:
             return True
 
-        # ---- RULE 2: Light sidewalk / beige / white
         brightness = (r + g + b) / 3
         if brightness > 180:
             return True
@@ -187,6 +178,7 @@ def start_game(username, map_file, mode):
         for i, l in enumerate(lines):
             txt = font.render(l, True, (30, 30, 30))
             surface.blit(txt, (x + padding + 30, y + padding + 30 + i * 24))
+
     def get_current_node(player_pos, graph):
         closest_node = None
         min_dist = float("inf")
@@ -194,14 +186,13 @@ def start_game(username, map_file, mode):
         for node_id, data in graph.nodes.items():
             dx = player_pos.x - data["x"]
             dy = player_pos.y - data["y"]
-            dist = dx * dx + dy * dy  # squared distance
+            dist = dx * dx + dy * dy
 
             if dist < min_dist:
                 min_dist = dist
                 closest_node = node_id
 
         return closest_node
-
 
     # ---------------- MAIN LOOP ----------------
     running = True
@@ -212,6 +203,16 @@ def start_game(username, map_file, mode):
 
         for event in pygame.event.get():    
             if event.type == pygame.QUIT:
+                # Player quits -> count as a loss
+                end_time = time.time()
+                time_taken = end_time - start_time
+                stats_manager.update_after_game(
+                    map_id=map_file,
+                    mode=mode,
+                    pet_name=current_pet_name,
+                    player_won=False,
+                    time_taken=time_taken
+                )
                 pygame.quit()
                 return
             if event.type == pygame.MOUSEBUTTONDOWN:
@@ -244,6 +245,20 @@ def start_game(username, map_file, mode):
         current_node = get_current_node(player_pos, graph)
         goal = graph.goal
 
+        # ------------------ CHECK GOAL ------------------
+        if current_node == goal:
+            end_time = time.time()
+            time_taken = end_time - start_time
+            stats_manager.update_after_game(
+                map_id=map_file,
+                mode=mode,
+                pet_name=current_pet_name,
+                player_won=True,
+                time_taken=time_taken
+            )
+            print("Goal reached! Stats updated.")
+            running = False   # exit loop after updating stats
+
         # ---- PET STATE ----
         if is_moving:
             pet_current = pet_standing
@@ -252,7 +267,6 @@ def start_game(username, map_file, mode):
             pet_current = pet_talking
             pet_message = PetRecommendations.next_step_recommendation(bfs_pet, graph, current_node, goal)
 
- 
         # -------- MUSIC & FLASH --------
         if is_moving:
             if music_loaded and not music_is_playing:
@@ -327,8 +341,6 @@ def start_game(username, map_file, mode):
         pet_y = box_y + speech_box_img.get_height() + 10
 
         main_screen.blit(pet_current, (pet_x, pet_y))
-
-
 
         # -------- MAP OVERLAY --------
         if show_map_overlay:

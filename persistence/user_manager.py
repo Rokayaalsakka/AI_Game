@@ -3,6 +3,7 @@ import json
 
 USERS_DIR = "persistence/users"
 
+# ---------------- PATH HELPERS ----------------
 def get_user_folder(username):
     return os.path.join(USERS_DIR, username)
 
@@ -13,118 +14,61 @@ def ensure_user_setup(username):
 def username_path(username):
     return os.path.join(get_user_folder(username), "info.json")
 
-# New structure
-def player_stats_path(username):
-    return os.path.join(get_user_folder(username), "playerstats.json")
-
-def pet_stats_path(username):
-    return os.path.join(get_user_folder(username), "petstats.json")
-
-def game_stats_path(username):
-    return os.path.join(get_user_folder(username), "gamestats.json")
-
-# Compatibility for old StatsManager
 def stats_path(username):
-    """Return path to player stats (old StatsManager expects single file)"""
-    return player_stats_path(username)
+    """Unified stats file for each user"""
+    return os.path.join(get_user_folder(username), "stats.json")
 
-def load_user_stats(username):
-    """Load player stats (old StatsManager expects all stats here)"""
-    if not os.path.exists(player_stats_path(username)):
-        return {
-            "player_stats": {},
-            "pet_stats": {},
-            "killer_stats": {"wins":0,"losses":0}
-        }
-    # Merge the three files into the old format
-    data = {}
-    # Player stats
-    try:
-        with open(player_stats_path(username), "r") as f:
-            data["player_stats"] = json.load(f)
-    except:
-        data["player_stats"] = {}
-    # Pet stats
-    try:
-        with open(pet_stats_path(username), "r") as f:
-            data["pet_stats"] = json.load(f)
-    except:
-        data["pet_stats"] = {}
-    # Killer / game stats
-    try:
-        with open(game_stats_path(username), "r") as f:
-            data["killer_stats"] = json.load(f)
-    except:
-        data["killer_stats"] = {"wins":0,"losses":0}
-    return data
-
-def save_user_stats(username, data):
-    """Save player, pet, and killer stats separately"""
-    ensure_user_setup(username)
-    # Player stats
-    with open(player_stats_path(username), "w") as f:
-        json.dump(data.get("player_stats", {}), f, indent=4)
-    # Pet stats
-    with open(pet_stats_path(username), "w") as f:
-        json.dump(data.get("pet_stats", {}), f, indent=4)
-    # Killer stats
-    with open(game_stats_path(username), "w") as f:
-        json.dump(data.get("killer_stats", {}), f, indent=4)
+# ---------------- INITIAL STATS ----------------
 def initial_player_stats():
-    return {
-        "games_won": 0,
-        "games_lost": 0,
-        "shortest_time": None,
-        "shortest_time_with_pet": None
-    }
+    return {}
 
 def initial_pet_stats():
+    return {}
+
+def initial_killer_stats():
+    return {"wins": 0, "losses": 0}
+
+def initial_stats():
+    """Return full initial stats structure"""
     return {
-        "games_won": 0,
-        "games_lost": 0,
-        "shortest_time": None,
-        "accuracy": 0.0
+        "player_stats": initial_player_stats(),
+        "pet_stats": initial_pet_stats(),
+        "killer_stats": initial_killer_stats()
     }
 
-def initial_game_state():
-    return {
-        "current_position": None,
-        "goal": None,
-        "map": None,
-        "pet": None,
-        "obstacles": {},
-        "games_played": []
-    }
-    
+# ---------------- USER CHECKS ----------------
 def user_exists(username):
-    # Check if the folder for this user already exists
     return os.path.exists(get_user_folder(username))
 
-def signup_user(username, password):
-    # Strip whitespace and check if empty
-    username = username.strip()
-    if not username or not password: 
-        return False
-        
-    if user_exists(username):
-        return False
-    
+# ---------------- LOAD / SAVE ----------------
+def load_user_stats(username):
+    ensure_user_setup(username)
+    path = stats_path(username)
+    if not os.path.exists(path):
+        return initial_stats()
     try:
-        # 1. Create the specific folder for the player
-        ensure_user_setup(username)
+        with open(path, "r") as f:
+            return json.load(f)
+    except json.JSONDecodeError:
+        return initial_stats()
 
-        # 2. Save the files inside that new folder
+def save_user_stats(username, data):
+    ensure_user_setup(username)
+    with open(stats_path(username), "w") as f:
+        json.dump(data, f, indent=4)
+
+# ---------------- SIGNUP / LOGIN ----------------
+def signup_user(username, password):
+    username = username.strip()
+    if not username or not password or user_exists(username):
+        return False
+    try:
+        ensure_user_setup(username)
+        # Save password
         with open(username_path(username), "w") as f:
             json.dump(password, f)
-            
-        with open(player_stats_path(username), "w") as f:
-            json.dump(initial_player_stats(), f)
-
-        with open(pet_stats_path(username), "w") as f:
-            json.dump(initial_pet_stats(), f, indent=4)
-
-        with open(game_stats_path(username), "w") as f:
-            json.dump(initial_game_state(), f, indent=4)
+        # Save initial stats
+        save_user_stats(username, initial_stats())
         return True
     except Exception as e:
         print(f"Signup error: {e}")
@@ -132,14 +76,11 @@ def signup_user(username, password):
 
 def login_user(username, password):
     username = username.strip()
-    # If username is empty or doesn't exist, stop immediately
     if not username or not user_exists(username):
         return False
-    
     try:
         with open(username_path(username), "r") as f:
             stored_password = json.load(f)
         return stored_password == password
     except (FileNotFoundError, json.JSONDecodeError):
-        # If the file is missing or corrupted, treat as wrong details
         return False
