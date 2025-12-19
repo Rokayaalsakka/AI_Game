@@ -1,4 +1,4 @@
-from Gui.gameScreen import start_game
+from Gui.ModesScreen import modes_screen
 
 if __name__ == "__main__":
-    start_game()
+     modes_screen()
