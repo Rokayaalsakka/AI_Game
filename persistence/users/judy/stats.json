@@ -1,5 +1,13 @@
 {
-    "player_stats": {},
+    "player_stats": {
+        "maps/map.json|educational": {
+            "games_played": 1,
+            "games_won": 0,
+            "games_lost": 1,
+            "best_time": null,
+            "best_opponent": null
+        }
+    },
     "pet_stats": {},
     "killer_stats": {
         "wins": 0,

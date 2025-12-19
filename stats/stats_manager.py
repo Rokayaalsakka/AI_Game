@@ -31,7 +31,7 @@ class StatsManager:
                 "games_played": 0,
                 "games_won": 0,
                 "games_lost": 0,
-                "best_time": float("inf"),
+                "best_time": None,
                 "best_opponent": None
             }
 
@@ -46,7 +46,7 @@ class StatsManager:
                 "games_used": 0,
                 "games_won": 0,
                 "games_lost": 0,
-                "best_time": float("inf")
+                "best_time": None
             }
 
         return self.pet_stats[key]
@@ -63,27 +63,26 @@ class StatsManager:
         # ---- PLAYER ----
         p = self.get_player_stats(map_id, mode)
         p["games_played"] += 1
-
         if player_won:
             p["games_won"] += 1
         else:
             p["games_lost"] += 1
 
-        if player_won and time_taken < p["best_time"]:
+        if player_won and (p["best_time"] is None or time_taken < p["best_time"]):
             p["best_time"] = time_taken
             p["best_opponent"] = pet_name
 
-        # ---- PET ----
-        ps = self.get_pet_stats(pet_name, mode)
-        ps["games_used"] += 1
+        # ---- PET (ONLY FOR RACE MODE) ----
+        if mode == "race":
+            ps = self.get_pet_stats(pet_name, mode)
+            ps["games_used"] += 1
+            if player_won:
+                ps["games_lost"] += 1
+            else:
+                ps["games_won"] += 1
 
-        if player_won:
-            ps["games_lost"] += 1
-        else:
-            ps["games_won"] += 1
-
-        if time_taken < ps["best_time"]:
-            ps["best_time"] = time_taken
+            if ps["best_time"] is None or time_taken < ps["best_time"]:
+                ps["best_time"] = time_taken
 
         self.save_all()
 
