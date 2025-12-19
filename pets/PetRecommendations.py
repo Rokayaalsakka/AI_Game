@@ -22,7 +22,7 @@ class PetRecommendations:
         if not next_node:
             return pet.last_message
         direction = PetRecommendations.get_direction(graph, current, next_node)
-        return f"Move {direction} towards {next_node}!"
+        return f"Move {direction}!"
 
     @staticmethod
     def obstacle_alert(node, obstacle_type):

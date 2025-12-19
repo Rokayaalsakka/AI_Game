@@ -21,11 +21,6 @@ PET_STAND_PATH = os.path.join(GUI_DIR, 'Utilities', '1.png')
 PET_TALK_PATH  = os.path.join(GUI_DIR, 'Utilities', '2.png')
 SPEECH_BOX_PATH = os.path.join(GUI_DIR, 'Utilities', 'MessageBox.png')
 
-stats_manager = StatsManager()
-graph = Graph()
-graph.load_from_json("maps/map1.json")
-bfs_pet = BFSPet(graph, stats_manager)
-bfs_pet.graph = graph
 
 
 
@@ -49,12 +44,14 @@ WALKABLE_COLORS = {
 }
 
 
-
-
-def start_game():
+def start_game(username):
+    
     pygame.init()
     pygame.mixer.init()
-
+    stats_manager = StatsManager(username)
+    graph = Graph()
+    graph.load_from_json("maps/map1.json")
+    bfs_pet = BFSPet(graph, stats_manager)
     # ---------------- SCREEN ----------------
     screen_width, screen_height = 1200, 650
     main_screen = pygame.display.set_mode((screen_width, screen_height))
@@ -165,6 +162,8 @@ def start_game():
 
     # ---------------- SPEECH BUBBLE FUNCTION ----------------
     def draw_speech_box(surface, box_img, text, x, y):
+        if not text:
+            return
         surface.blit(box_img, (x, y))
 
         padding = 16
@@ -312,14 +311,14 @@ def start_game():
        # ---- MESSAGE BOX (ON TOP) ----
         box_x = screen_width - 420
         box_y = screen_height // 2 - 200
-
-        draw_speech_box(
-            main_screen,
-            speech_box_img,
-            pet_message,
-            box_x,
-            box_y
-        )
+        if pet_message:
+            draw_speech_box(
+                main_screen,
+                speech_box_img,
+                pet_message,
+                box_x,
+                box_y
+            )
 
         # ---- PET (UNDER THE BOX) ----
         pet_x = box_x + speech_box_img.get_width() // 2 - pet_current.get_width() // 2
