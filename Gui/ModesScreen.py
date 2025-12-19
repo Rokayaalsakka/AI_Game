@@ -5,36 +5,26 @@ import os
 def modes_screen():
     pygame.init()
     pygame.mixer.init()
+
+    # ---------- SOUND ----------
     click_sound_path = os.path.join("Gui", "Utilities", "clicking sound.wav")
     try:
         click_sound = pygame.mixer.Sound(click_sound_path)
     except:
         click_sound = None
-        print("Click sound not found!")
-    screen = pygame.display.set_mode((1200, 650))
+
+    WIDTH, HEIGHT = 1200, 650
+    screen = pygame.display.set_mode((WIDTH, HEIGHT))
     pygame.display.set_caption("Choose Game Mode")
     clock = pygame.time.Clock()
 
-    WIDTH, HEIGHT = 1200, 650
-
     # ---------- COLORS ----------
     MY_YELLOW = (254, 225, 77)
-    BTN_COLOR = (226, 90, 86)
-    BTN_HOVER = (240, 110, 105)
-    BLUE = (0, 0, 255)
     WHITE = (255, 255, 255)
     BG_COLOR = (23, 156, 255)
 
-    # ---------- LOAD BACKGROUND ----------
-    try:
-        bg_path = os.path.join("Gui", "Utilities", "ModesBackground.png")
-        bg_image = pygame.transform.scale(pygame.image.load(bg_path).convert_alpha(), (WIDTH, HEIGHT))
-    except:
-        print("Background not found, using plain color")
-        bg_image = None
-
-    # ---------- LOAD FONT ----------
-    font_path = os.path.join("Gui","Utilities", "PressStart2P-Regular.ttf")
+    # ---------- FONT ----------
+    font_path = os.path.join("Gui", "Utilities", "PressStart2P-Regular.ttf")
     try:
         title_font = pygame.font.Font(font_path, 64)
         btn_font = pygame.font.Font(font_path, 28)
@@ -42,93 +32,115 @@ def modes_screen():
         title_font = pygame.font.SysFont("Arial", 64, bold=True)
         btn_font = pygame.font.SysFont("Arial", 28, bold=True)
 
-    TITLE_COLOR = MY_YELLOW
-    
-    # ---------- BUTTON CONFIG ----------
-    btn_size = 220
-    spacing = 50
-    center_y = 270
-    total_width = btn_size * 3 + spacing * 2
-    start_x = (WIDTH - total_width) // 2+50
+    # ---------- MODES ----------
+    modes = ["educational", "killer", "race"]
+    current_index = 0
+    target_index = 0
 
-    edu_btn = pygame.Rect(start_x, center_y, btn_size, btn_size)
-    killer_btn = pygame.Rect(start_x + btn_size + spacing, center_y, btn_size, btn_size)
-    race_btn = pygame.Rect(start_x + (btn_size + spacing) * 2, center_y, btn_size, btn_size)
-    # ---------- LOAD MODE PREVIEW IMAGES ----------
-    try:
-        edu_img = pygame.image.load(os.path.join("Gui", "Utilities", "EducationalMode.png")).convert_alpha()
-        killer_img = pygame.image.load(os.path.join("Gui", "Utilities", "KillerMode.png")).convert_alpha()
-        race_img = pygame.image.load(os.path.join("Gui", "Utilities", "RaceMode.png")).convert_alpha()
-    except:
-        print("Mode images not found")
-        pygame.quit()
-        sys.exit()
+    # ---------- LOAD BACKGROUNDS ----------
+    mode_backgrounds = {}
+    for mode in modes:
+        img = pygame.image.load(
+            os.path.join("Gui", "Utilities", f"{mode.capitalize()}Mode.png")
+        ).convert_alpha()
+        mode_backgrounds[mode] = pygame.transform.scale(img, (WIDTH, HEIGHT))
 
-    # scale images to button size
-    edu_img = pygame.transform.scale(edu_img, (btn_size, btn_size))
-    killer_img = pygame.transform.scale(killer_img, (btn_size, btn_size))
-    race_img = pygame.transform.scale(race_img, (btn_size, btn_size))
-    
+    # ---------- LOAD BUTTON IMAGES ----------
+    btn_size = 500
+    mode_buttons = {}
+    for mode in modes:
+        img = pygame.image.load(
+            os.path.join("Gui", "Utilities", f"{mode.capitalize()}Mode.png")
+        ).convert_alpha()
+        mode_buttons[mode] = pygame.transform.scale(img, (btn_size, btn_size))
 
+    # ---------- SLIDER ANIMATION ----------
+    slide_offset = 0
+    SLIDE_SPEED = 25
+    spacing = 450
 
-    def draw_image_button(rect, image, label):
-        mouse_pos = pygame.mouse.get_pos()
-        hovered = rect.collidepoint(mouse_pos)
+    def draw_slider(offset):
+        center_x = WIDTH // 2
+        center_y = HEIGHT // 2 + 20
 
-        # draw image
-        screen.blit(image, rect)
+        for i, mode in enumerate(modes):
+            pos = i - current_index + offset
+            x = center_x + pos * spacing
+            y = center_y
 
-        # hover overlay
-        if hovered:
-            overlay = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
-            overlay.fill((0, 0, 0, 80))  # darken on hover
-            screen.blit(overlay, rect)
+            scale = 1.0 if i == current_index else 0.7
+            img = pygame.transform.scale(
+                mode_buttons[mode],
+                (int(btn_size * scale), int(btn_size * scale))
+            )
 
-        # border
-        pygame.draw.rect(
-            screen,
-            MY_YELLOW if hovered else WHITE,
-            rect,
-            4
-        )
+            rect = img.get_rect(center=(x, y))
+            screen.blit(img, rect)
 
-        # label text (bottom of image)
-        text = btn_font.render(label, True, WHITE)
-        text_rect = text.get_rect(center=(rect.centerx, rect.bottom + 22))
-        screen.blit(text, text_rect)
+            pygame.draw.rect(
+                screen,
+                MY_YELLOW if i == current_index else WHITE,
+                rect,
+                4
+            )
 
+            label = btn_font.render(mode.upper(), True, WHITE)
+            label_rect = label.get_rect(center=(x, rect.bottom + 30))
+            screen.blit(label, label_rect)
+
+    # ---------- MAIN LOOP ----------
     running = True
     while running:
-        # draw background
-        if bg_image:
-            screen.blit(bg_image, (0, 0))
+        screen.blit(mode_backgrounds[modes[current_index]], (0, 0))
+
+        # overlay
+        overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+        overlay.fill((0, 0, 0, 80))
+        screen.blit(overlay, (0, 0))
+
+
+        # ----- SLIDE ANIMATION -----
+        if current_index != target_index:
+            direction = 1 if target_index > current_index else -1
+            slide_offset -= direction * SLIDE_SPEED / spacing
+
+            if abs(slide_offset) >= 1:
+                current_index = target_index
+                slide_offset = 0
         else:
-            screen.fill(BG_COLOR)
+            slide_offset = 0
 
-        # draw title
-        title_surface = title_font.render("Choose Your Mode", True, TITLE_COLOR)
-        screen.blit(title_surface, title_surface.get_rect(center=(WIDTH//2, 150)))
+        draw_slider(slide_offset)
 
-        # draw buttons
-        draw_image_button(edu_btn, edu_img, "EDUCATIONAL")
-        draw_image_button(killer_btn, killer_img, "KILLER")
-        draw_image_button(race_btn, race_img, "RACE")
-
-        # events
+        # ----- EVENTS -----
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_RIGHT and target_index < len(modes) - 1:
+                    target_index += 1
+                    if click_sound: click_sound.play()
+
+                if event.key == pygame.K_LEFT and target_index > 0:
+                    target_index -= 1
+                    if click_sound: click_sound.play()
+
+                if event.key == pygame.K_RETURN:
+                    if click_sound: click_sound.play()
+                    return modes[current_index]
+
             if event.type == pygame.MOUSEBUTTONDOWN:
-                if edu_btn.collidepoint(event.pos):
-                    if click_sound: click_sound.play()
-                    return "educational"
-                if killer_btn.collidepoint(event.pos):
-                    if click_sound: click_sound.play()
-                    return "killer"
-                if race_btn.collidepoint(event.pos):
-                    if click_sound: click_sound.play()
-                    return "race"
+                if event.pos[0] > WIDTH // 2 and target_index < len(modes) - 1:
+                    target_index += 1
+                elif event.pos[0] < WIDTH // 2 and target_index > 0:
+                    target_index -= 1
+                if click_sound: click_sound.play()
 
         pygame.display.flip()
         clock.tick(60)
+
+# ---------- TEST ----------
+if __name__ == "__main__":
+    print("Selected:", modes_screen())

@@ -99,26 +99,32 @@ def initial_game_state():
 def user_exists(username):
     # Check if the folder for this user already exists
     return os.path.exists(get_user_folder(username))
-def initial_user_data():
-    return {
-        "player_stats": {},
-        "pet_stats": {},
-        "killer_stats": {"wins": 0, "losses": 0}
-    }
 
 def signup_user(username, password):
+    # Strip whitespace and check if empty
     username = username.strip()
-    if not username or user_exists(username):
+    if not username or not password: 
         return False
+        
+    if user_exists(username):
+        return False
+    
     try:
+        # 1. Create the specific folder for the player
         ensure_user_setup(username)
-        # Save password
+
+        # 2. Save the files inside that new folder
         with open(username_path(username), "w") as f:
             json.dump(password, f)
-        # Save unified stats structure
-        stats_file = os.path.join(get_user_folder(username), "stats.json")
-        with open(stats_file, "w") as f:
-            json.dump(initial_user_data(), f, indent=4)
+            
+        with open(player_stats_path(username), "w") as f:
+            json.dump(initial_player_stats(), f)
+
+        with open(pet_stats_path(username), "w") as f:
+            json.dump(initial_pet_stats(), f, indent=4)
+
+        with open(game_stats_path(username), "w") as f:
+            json.dump(initial_game_state(), f, indent=4)
         return True
     except Exception as e:
         print(f"Signup error: {e}")

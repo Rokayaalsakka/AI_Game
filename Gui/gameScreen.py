@@ -44,13 +44,15 @@ WALKABLE_COLORS = {
 }
 
 
-def start_game(username):
+def start_game(username, map_file, mode):
     
     pygame.init()
     pygame.mixer.init()
     stats_manager = StatsManager(username)
     graph = Graph()
-    graph.load_from_json("maps/map1.json")
+    map_path = os.path.join(BASE_DIR, map_file)
+    graph.load_from_json(map_path)
+
     bfs_pet = BFSPet(graph, stats_manager)
     # ---------------- SCREEN ----------------
     screen_width, screen_height = 1200, 650
