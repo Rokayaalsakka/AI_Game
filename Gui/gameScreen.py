@@ -2,6 +2,11 @@ import pygame
 import os
 import time
 from pets.bfs import BFSPet
+from pets.dfs import DFSPet
+from pets.Astar import AStarPet
+from pets.greedy import GreedyPet
+from pets.IDA import IDAStarPet
+from pets.ucs import UCSPet
 from graphs.graph import Graph
 from pets.PetRecommendations import PetRecommendations
 from stats.stats_manager import StatsManager
@@ -18,11 +23,16 @@ MAP_PATH   = os.path.join(GUI_DIR, 'Utilities', 'map.png')
 STAND_PATH = os.path.join(GUI_DIR, 'Utilities', 'standing.png')
 WALK_PATH  = os.path.join(GUI_DIR, 'Utilities', 'walking.png')
 MUSIC_PATH = os.path.join(GUI_DIR, 'Utilities', 'walking.mp3')
-PET_STAND_PATH = os.path.join(GUI_DIR, 'Utilities', '1.png')
-PET_TALK_PATH  = os.path.join(GUI_DIR, 'Utilities', '2.png')
 SPEECH_BOX_PATH = os.path.join(GUI_DIR, 'Utilities', 'MessageBox.png')
 
-
+PET_IMAGES = {
+    "BFS Pet": "BFS2.png",
+    "DFS Pet": "DFS2.png",
+    "A* Pet": "Astar2.png",
+    "Greedy Pet": "Greedy2.png",
+    "IDA* Pet": "IDA2.png",
+    "UCS Pet": "UCS2.png"
+}
 
 
 # 2. COLOR PALETTE & CONFIG
@@ -45,7 +55,7 @@ WALKABLE_COLORS = {
 }
 
 
-def start_game(username, map_file, mode):
+def start_game(username, map_file, mode, pet_name):
     
     pygame.init()
     pygame.mixer.init()
@@ -55,8 +65,20 @@ def start_game(username, map_file, mode):
     graph.load_from_json(map_path)
 
     start_time = time.time()                # <-- Track start time
-    current_pet_name = "BFS Pet"           # <-- Pet name to track stats
-    bfs_pet = BFSPet(graph, stats_manager)
+    current_pet_name = pet_name
+
+    if pet_name == "BFS Pet":
+        pet_ai = BFSPet(graph, stats_manager)
+    elif pet_name == "DFS Pet":
+        pet_ai = DFSPet(graph, stats_manager)
+    elif pet_name == "A* Pet":
+        pet_ai = AStarPet(graph, stats_manager, goal=graph.goal)
+    elif pet_name == "Greedy Pet":
+        pet_ai = GreedyPet(graph, stats_manager, goal=graph.goal)
+    elif pet_name == "IDA* Pet":
+        pet_ai = IDAStarPet(graph, stats_manager, goal=graph.goal) 
+    elif pet_name == "UCS Pet":
+        pet_ai = UCSPet(graph, stats_manager)
 
     # ---------------- SCREEN ----------------
     screen_width, screen_height = 1200, 650
@@ -104,13 +126,9 @@ def start_game(username, map_file, mode):
     def load_pet_img(path):
         img = pygame.image.load(path).convert_alpha()
         return pygame.transform.scale(img, (200, 200))
+    pet_img_path = os.path.join(GUI_DIR, "Utilities", PET_IMAGES[pet_name])
+    pet_current = load_pet_img(pet_img_path)
 
-    pet_standing = load_pet_img(PET_STAND_PATH)
-    pet_talking  = load_pet_img(PET_TALK_PATH)
-
-    pet_current = pet_standing
-    pet_width  = pet_current.get_width()
-    pet_height = pet_current.get_height()
 
     def is_walkable(world_x, world_y):
         map_x = int(world_x / zoom_factor)
@@ -260,12 +278,11 @@ def start_game(username, map_file, mode):
             running = False   # exit loop after updating stats
 
         # ---- PET STATE ----
-        if is_moving:
-            pet_current = pet_standing
-            pet_message = None
-        else:
-            pet_current = pet_talking
-            pet_message = PetRecommendations.next_step_recommendation(bfs_pet, graph, current_node, goal)
+        pet_message = None
+        if not is_moving:
+            pet_message = PetRecommendations.next_step_recommendation(pet_ai, graph, current_node, goal)
+        # pet_current is already the static pet image, no need to change it
+
 
         # -------- MUSIC & FLASH --------
         if is_moving:

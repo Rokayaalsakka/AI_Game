@@ -1,16 +1,54 @@
 {
     "player_stats": {
         "maps/map.json|educational": {
-            "games_played": 1,
-            "games_won": 0,
-            "games_lost": 1,
-            "best_time": null,
-            "best_opponent": null
+            "games_played": 5,
+            "games_won": 3,
+            "games_lost": 2,
+            "best_time": 40.06121206283569,
+            "best_opponent": "BFS Pet"
+        },
+        "maps/map.json|race": {
+            "games_played": 7,
+            "games_won": 5,
+            "games_lost": 2,
+            "best_time": 21.4,
+            "best_opponent": "A* Pet"
         }
     },
-    "pet_stats": {},
+    "pet_stats": {
+        "BFS Pet|race": {
+            "games_used": 4,
+            "games_won": 1,
+            "games_lost": 3,
+            "best_time": 26.2
+        },
+        "DFS Pet|race": {
+            "games_used": 3,
+            "games_won": 0,
+            "games_lost": 3,
+            "best_time": 34.7
+        },
+        "A* Pet|race": {
+            "games_used": 5,
+            "games_won": 4,
+            "games_lost": 1,
+            "best_time": 19.8
+        },
+        "Greedy Pet|race": {
+            "games_used": 1,
+            "games_won": 0,
+            "games_lost": 1,
+            "best_time": 41.34668827056885
+        },
+        "IDA* Pet|race": {
+            "games_used": 1,
+            "games_won": 0,
+            "games_lost": 1,
+            "best_time": 54.446993589401245
+        }
+    },
     "killer_stats": {
-        "wins": 0,
-        "losses": 0
+        "wins": 2,
+        "losses": 1
     }
 }

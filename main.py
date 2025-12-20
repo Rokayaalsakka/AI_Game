@@ -8,7 +8,7 @@ from Gui.loginScreen import login_screen
 from Gui.ModesScreen import modes_screen
 from Gui.MapScreen import map_select_screen
 from Gui.gameScreen import start_game
-
+from Gui.PetsScreen import pet_selection_window
 
 def main():
     # ---------- 1. LOGIN ----------
@@ -35,13 +35,21 @@ def main():
 
     print(f"Selected map file: {map_file}")
 
-    # ---------- 4. START GAME ----------
+    # ---------- 4. PET SELECTION ----------
+    pet_name = pet_selection_window(username, mode)
+    if not pet_name:
+        print("Pet selection cancelled.")
+        return
+
+    print(f"Selected pet: {pet_name}")
+
+    # ---------- 5. START GAME ----------
     start_game(
         username=username,
         map_file=map_file,
-        mode=mode
+        mode=mode,
+        pet_name=pet_name
     )
-
 
 if __name__ == "__main__":
     main()
