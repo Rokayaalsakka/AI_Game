@@ -8,7 +8,10 @@ from Gui.loginScreen import login_screen
 from Gui.ModesScreen import modes_screen
 from Gui.MapScreen import map_select_screen
 from Gui.gameScreen import start_game
+<<<<<<< Updated upstream
 from Gui.PetsScreen import pet_selection_window
+=======
+>>>>>>> Stashed changes
 
 def main():
     # ---------- 1. LOGIN ----------

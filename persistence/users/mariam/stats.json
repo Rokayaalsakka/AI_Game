@@ -1,0 +1,23 @@
+{
+    "player_stats": {
+        "maps/map.json|educational": {
+            "games_played": 1,
+            "games_won": 0,
+            "games_lost": 1,
+            "best_time": Infinity,
+            "best_opponent": null
+        }
+    },
+    "pet_stats": {
+        "BFS Pet|educational": {
+            "games_used": 1,
+            "games_won": 1,
+            "games_lost": 0,
+            "best_time": 34.05714964866638
+        }
+    },
+    "killer_stats": {
+        "wins": 0,
+        "losses": 0
+    }
+}
