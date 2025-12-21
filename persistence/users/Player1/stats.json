@@ -1,9 +1,9 @@
 {
     "player_stats": {
         "maps/map1.json|killer": {
-            "games_played": 74,
+            "games_played": 76,
             "games_won": 3,
-            "games_lost": 71,
+            "games_lost": 73,
             "best_time": 23.383625268936157,
             "best_opponent": "Killer Mode"
         }

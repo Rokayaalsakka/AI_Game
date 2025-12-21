@@ -18,8 +18,8 @@ MAP_PATH = os.path.join(GUI_DIR, "Utilities", "KillerMap1.png")
 PLAYER_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "player_standing.png")
 PLAYER_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "player_walking.png")
 
-KILLER_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "killer_standing.png")
-KILLER_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "killer_walking.png")
+KILLER_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "killer_standing2.png")
+KILLER_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "killer_walking2.png")
 
 KILLER_THEME_PATH = os.path.join(GUI_DIR, "Utilities", "killerTheme.mp3")
 
@@ -47,8 +47,9 @@ def start_killer_mode(username, map_file, mode, ai_depth=3):
 
     stats_manager = StatsManager(username)
     graph = Graph()
-    map_path = os.path.join(BASE_DIR, map_file)
+    map_path = os.path.normpath(os.path.join(BASE_DIR, map_file))
     graph.load_from_json(map_path)
+
 
     start_time = time.time()
 
@@ -170,6 +171,7 @@ def start_killer_mode(username, map_file, mode, ai_depth=3):
     goal = str(graph.goal)
     all_nodes = [str(n) for n in graph.nodes.keys()]
     
+
     # Force start at node "1"
     player_node = "1" if "1" in graph.nodes else str(getattr(graph, "start", all_nodes[0]))
     player_pos = node_to_screen(player_node)
