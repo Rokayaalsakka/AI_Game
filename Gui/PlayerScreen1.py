@@ -6,7 +6,7 @@ from Gui.PetsScreen import pet_selection_window
 
 
 def player_screen(username, map_file, mode="normal"):
-    pygame.quit()       # close any existing window
+          # close any existing window
     pygame.init()
     pygame.mixer.init()
 
