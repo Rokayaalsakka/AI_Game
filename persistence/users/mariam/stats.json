@@ -8,11 +8,11 @@
             "best_opponent": "Greedy Pet"
         },
         "maps/map1.json|killer": {
-            "games_played": 3,
-            "games_won": 0,
-            "games_lost": 3,
-            "best_time": null,
-            "best_opponent": null
+            "games_played": 16,
+            "games_won": 1,
+            "games_lost": 15,
+            "best_time": 12.247627973556519,
+            "best_opponent": "Killer"
         }
     },
     "pet_stats": {
@@ -24,7 +24,7 @@
         }
     },
     "killer_stats": {
-        "wins": 0,
-        "losses": 0
+        "wins": 2,
+        "losses": 1
     }
 }

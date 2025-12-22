@@ -1,8 +1,4 @@
-import sys
-import os
 
-# Make sure root folder is on path
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from Gui.loginScreen import login_screen
 from Gui.ModesScreen import modes_screen
