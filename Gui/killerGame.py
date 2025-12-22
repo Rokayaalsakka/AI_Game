@@ -22,16 +22,11 @@ MASK_PATH = os.path.join(GUI_DIR, "Utilities", "KillerMap1_mask1.png")
 PLAYER_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "player_standing.png")
 PLAYER_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "player_walking.png")
 
-<<<<<<< Updated upstream
 PLAYER2_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "player2_standing.png")
 PLAYER2_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "player2_walking.png")
 
 KILLER_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "killer_standing2.png")
 KILLER_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "killer_walking2.png")
-=======
-KILLER_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "killer_standing.png")
-KILLER_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "killer_walking.png")
->>>>>>> Stashed changes
 
 KILLER_THEME_PATH = os.path.join(GUI_DIR, "Utilities", "killerTheme.mp3")
 
@@ -128,17 +123,8 @@ def start_killer_mode(username, map_file, mode, ai_depth=3):
     sprite_size = max(80, sprite_size)  # don't become tiny
     SPRITE_HALF = sprite_size // 2
 
-<<<<<<< Updated upstream
-    if selected_player == 1:
-        player_standing = load_sprite(PLAYER_STAND_PATH, (SPRITE_SIZE, SPRITE_SIZE))
-        player_walking  = load_sprite(PLAYER_WALK_PATH,  (SPRITE_SIZE, SPRITE_SIZE))
-    else:
-        player_standing = load_sprite(PLAYER2_STAND_PATH, (SPRITE_SIZE, SPRITE_SIZE))
-        player_walking  = load_sprite(PLAYER2_WALK_PATH,  (SPRITE_SIZE, SPRITE_SIZE))
-=======
     player_standing = load_sprite(PLAYER_STAND_PATH, (sprite_size, sprite_size))
     player_walking  = load_sprite(PLAYER_WALK_PATH,  (sprite_size, sprite_size))
->>>>>>> Stashed changes
 
     killer_standing = load_sprite(KILLER_STAND_PATH, (sprite_size, sprite_size))
     killer_walking  = load_sprite(KILLER_WALK_PATH,  (sprite_size, sprite_size))
@@ -312,16 +298,11 @@ def start_killer_mode(username, map_file, mode, ai_depth=3):
                 return
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if back_btn_rect.collidepoint(mouse_pos):
-<<<<<<< Updated upstream
-                    return "modes"
-
-=======
                     end_game(player_won=False)
                     return
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_m:
                     debug_show_mask = not debug_show_mask
->>>>>>> Stashed changes
 
         keys = pygame.key.get_pressed()
 
@@ -391,54 +372,10 @@ def start_killer_mode(username, map_file, mode, ai_depth=3):
 
             killer_is_moving = True
 
-<<<<<<< Updated upstream
-        # ---------------- TURN TRIGGER: when player reaches a node ----------------
-        current_player_node = get_current_node(player_pos)
-
-        # Snap to node center if close
-        node_center = node_to_screen(current_player_node)
-        if player_pos.distance_to(node_center) <= NODE_SNAP_DIST:
-            player_pos = node_center
-
-        # If player arrived at a new node and killer is idle -> killer chooses move
-        # (prevents killer moving every frame)
-        if killer_target_node is None:
-            # Detect if player is exactly at a node center
-            if player_pos.distance_to(node_center) <= 0.001:
-                # If player is at a node, killer makes one move to next node
-                # BUT only if the player actually moved recently (avoid infinite killer moves)
-                # We'll use the fact that player_is_moving was true this frame OR keys pressed.
-                if move_vec.length() > 0:
-                    player_node = current_player_node
-
-                    # win check
-                    if player_node == goal:
-                        result = end_game(player_won=True)
-                        return result
-
-
-                    # lose check (player walked into killer)
-                    if player_node == enemy_node:
-                        result = end_game(player_won=False)
-                        return result
-
-
-                    # killer chooses next node via alpha-beta
-                    next_enemy = str(ai.next_move(player_node, enemy_node))
-                    killer_target_node = next_enemy
-                    killer_target_pos = node_to_screen(killer_target_node)
-
-        # lose check (killer reached player)
-        if get_current_node(enemy_pos) == get_current_node(player_pos) and enemy_pos.distance_to(player_pos) <= 2:
-            result = end_game(player_won=False)
-            return result
-
-=======
         # catch
         if get_current_node(enemy_pos) == get_current_node(player_pos) and enemy_pos.distance_to(player_pos) <= (12 * scale):
             end_game(player_won=False)
             return
->>>>>>> Stashed changes
 
         # ---------------- RENDER ----------------
         screen.fill((0, 0, 0))

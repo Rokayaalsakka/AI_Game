@@ -234,6 +234,8 @@ def start_game(username, map_file, mode, pet_name):
                 pygame.quit()
                 return
             if event.type == pygame.MOUSEBUTTONDOWN:
+                if back_btn_rect.collidepoint(event.pos):
+                    return "BACK" # Return a value to the caller function
                 if view_btn_rect.collidepoint(mouse_pos) and not show_map_overlay:
                     show_map_overlay = True
                 elif show_map_overlay and close_btn_rect.collidepoint(mouse_pos):
@@ -391,4 +393,4 @@ def start_game(username, map_file, mode, pet_name):
         pygame.display.flip()
         clock.tick(60)
 
-    pygame.quit()
+    return

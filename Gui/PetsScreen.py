@@ -10,39 +10,39 @@ UTILS_DIR = os.path.join(GUI_DIR, "Utilities")
 PETS = [
     {
         "name": "BFS Pet",
-        "image": "BFS2.png",
+        "image": "1.png",
         "description": "I explore level by level!"
     },
     {
         "name": "DFS Pet",
-        "image": "DFS2.png",
+        "image": "2.png",
         "description": "I go deep first, exploring thoroughly!"
     },
     {
         "name": "A* Pet",
-        "image": "Astar2.png",
+        "image": "3.png",
         "description": "I find the optimal path using heuristics."
     },
     {
         "name": "Greedy Pet",
-        "image": "Greedy2.png",
+        "image": "4.png",
         "description": "I use a greedy approach to find the best path."     
     },
     {
         "name": "IDA* Pet",
-        "image": "IDA2.png",    
+        "image": "5.png",    
         "description": "I combine depth-first search with heuristics!"
     },
     {
         "name": "UCS Pet",
-        "image": "UCS2.png",
+        "image": "6.png",
         "description": "I find the least costly path!"
     }
 ]
 
 # ---------------- WINDOW CONFIG ----------------
-SCREEN_WIDTH = 1000
-SCREEN_HEIGHT = 720
+SCREEN_WIDTH = 1200
+SCREEN_HEIGHT = 650
 
 BG_COLOR = (135, 180, 235)
 TEXT_COLOR = (35, 35, 55)
@@ -148,7 +148,6 @@ def pet_selection_window(username: str, mode: str):
 
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if pet_rect.collidepoint(event.pos):
-                    pygame.quit()
                     return pet["name"]
 
                 elif left_rect.collidepoint(event.pos):
@@ -160,7 +159,7 @@ def pet_selection_window(username: str, mode: str):
         pygame.display.flip()
         clock.tick(60)
 
-    pygame.quit()
+
     return None
 
 

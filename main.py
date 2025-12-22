@@ -1,10 +1,8 @@
-
-
 from Gui.loginScreen import login_screen
 from Gui.ModesScreen import modes_screen
 from Gui.MapScreen import map_select_screen
+from Gui.PlayerScreen1 import player_screen
 from Gui.gameScreen import start_game
-from Gui.PetsScreen import pet_selection_window
 from Gui.killerGame import start_killer_mode
 
 def main():
@@ -24,7 +22,6 @@ def main():
             return
 
         print(f"Selected mode: {mode}")
-
         # ---------- 3. MAP SELECTION ----------
         map_file = map_select_screen(mode)
         if not map_file:
@@ -33,18 +30,9 @@ def main():
 
         print(f"Selected map file: {map_file}")
 
-        # ---------- 4. PET SELECTION ----------
-        pet_name = None
-        if mode != "killer":
-            pet_name = pet_selection_window(username, mode)
-            if not pet_name:
-                print("Pet selection cancelled.")
-                continue
-
-        print(f"Selected pet: {pet_name}")
-
-        # ---------- 5. START GAME ----------
+        # ---------- 4. START GAME OR PLAYER SCREEN ----------
         if mode == "killer":
+            # Killer mode starts immediately
             result = start_killer_mode(
                 username=username,
                 map_file=map_file,
@@ -52,15 +40,18 @@ def main():
                 ai_depth=3
             )
 
-            if result == "restart":
+            # Handle internal restart/back logic from killer mode
+            if result in ["restart", "modes"]:
                 continue
-
-            if result == "modes":
-                continue
-
             return
 
         else:
+            # Normal mode → show PlayerScreen1
+            pet_name = player_screen(username, map_file, mode)
+            if pet_name == "BACK":
+                continue  # go back to map selection
+
+            # Start normal game
             start_game(
                 username=username,
                 map_file=map_file,
