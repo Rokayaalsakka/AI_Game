@@ -7,6 +7,8 @@ from graphs.graph import Graph
 from stats.stats_manager import StatsManager
 from Killer.enemy import EnemyAI  # alpha-beta inside
 
+from Gui.player_select_screen import player_select_screen
+from Gui.win_loss_screen import win_loss_screen
 
 # ---------------- PATH SETUP ----------------
 SCRIPT_DIR = os.path.dirname(__file__)
@@ -15,8 +17,12 @@ GUI_DIR = os.path.dirname(os.path.abspath(__file__))
 
 MAP_PATH = os.path.join(GUI_DIR, "Utilities", "KillerMap1.png")
 
+
 PLAYER_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "player_standing.png")
 PLAYER_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "player_walking.png")
+
+PLAYER2_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "player2_standing.png")
+PLAYER2_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "player2_walking.png")
 
 KILLER_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "killer_standing2.png")
 KILLER_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "killer_walking2.png")
@@ -32,8 +38,13 @@ COLOR_GOAL = (60, 255, 60)
 
 
 def start_killer_mode(username, map_file, mode, ai_depth=3):
+
     pygame.init()
     pygame.mixer.init()
+    selected_player = player_select_screen(mode="killer")
+    if selected_player is None:
+        return  
+
 
     # Theme music (MUST be inside function)
     start_jingle = None
@@ -75,8 +86,12 @@ def start_killer_mode(username, map_file, mode, ai_depth=3):
     SPRITE_SIZE = 150
     SPRITE_HALF = SPRITE_SIZE // 2
 
-    player_standing = load_sprite(PLAYER_STAND_PATH, (SPRITE_SIZE, SPRITE_SIZE))
-    player_walking  = load_sprite(PLAYER_WALK_PATH,  (SPRITE_SIZE, SPRITE_SIZE))
+    if selected_player == 1:
+        player_standing = load_sprite(PLAYER_STAND_PATH, (SPRITE_SIZE, SPRITE_SIZE))
+        player_walking  = load_sprite(PLAYER_WALK_PATH,  (SPRITE_SIZE, SPRITE_SIZE))
+    else:
+        player_standing = load_sprite(PLAYER2_STAND_PATH, (SPRITE_SIZE, SPRITE_SIZE))
+        player_walking  = load_sprite(PLAYER2_WALK_PATH,  (SPRITE_SIZE, SPRITE_SIZE))
 
     killer_standing = load_sprite(KILLER_STAND_PATH, (SPRITE_SIZE, SPRITE_SIZE))
     killer_walking  = load_sprite(KILLER_WALK_PATH,  (SPRITE_SIZE, SPRITE_SIZE))
@@ -241,6 +256,7 @@ def start_killer_mode(username, map_file, mode, ai_depth=3):
 
     def end_game(player_won: bool):
         end_time = time.time()
+
         stats_manager.update_after_game(
             map_id=map_file,
             mode=mode,
@@ -248,8 +264,12 @@ def start_killer_mode(username, map_file, mode, ai_depth=3):
             player_won=player_won,
             time_taken=end_time - start_time
         )
+
         stop_audio()
-        pygame.quit()
+
+        result = win_loss_screen("win" if player_won else "lose")
+        return result
+
 
     # ---------------- MAIN LOOP ----------------
     running = True
@@ -258,12 +278,13 @@ def start_killer_mode(username, map_file, mode, ai_depth=3):
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                end_game(player_won=False)
+                return "quit"
+
                 return
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if back_btn_rect.collidepoint(mouse_pos):
-                    end_game(player_won=False)
-                    return
+                    return "modes"
+
 
         keys = pygame.key.get_pressed()
 
@@ -330,13 +351,15 @@ def start_killer_mode(username, map_file, mode, ai_depth=3):
 
                     # win check
                     if player_node == goal:
-                        end_game(player_won=True)
-                        return
+                        result = end_game(player_won=True)
+                        return result
+
 
                     # lose check (player walked into killer)
                     if player_node == enemy_node:
-                        end_game(player_won=False)
-                        return
+                        result = end_game(player_won=False)
+                        return result
+
 
                     # killer chooses next node via alpha-beta
                     next_enemy = str(ai.next_move(player_node, enemy_node))
@@ -345,8 +368,9 @@ def start_killer_mode(username, map_file, mode, ai_depth=3):
 
         # lose check (killer reached player)
         if get_current_node(enemy_pos) == get_current_node(player_pos) and enemy_pos.distance_to(player_pos) <= 2:
-            end_game(player_won=False)
-            return
+            result = end_game(player_won=False)
+            return result
+
 
         # ---------------- RENDER ----------------
         main_screen.blit(map_img, (0, 0))
