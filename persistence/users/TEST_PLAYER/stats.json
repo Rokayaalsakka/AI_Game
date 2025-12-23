@@ -1,0 +1,16 @@
+{
+    "player_stats": {
+        "maps/killerMap1.json|killer": {
+            "games_played": 66,
+            "games_won": 3,
+            "games_lost": 63,
+            "best_time": 14.789934635162354,
+            "best_opponent": "Killer Mode"
+        }
+    },
+    "pet_stats": {},
+    "killer_stats": {
+        "wins": 0,
+        "losses": 0
+    }
+}
