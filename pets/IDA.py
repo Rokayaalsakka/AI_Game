@@ -42,8 +42,9 @@ class IDAStarPet(BasePet):
 
         def search(path, g, threshold):
             current = path[-1]
-            f = g + self.heuristic(current)
+            self.visited.add(current)
 
+            f = g + self.heuristic(current)
             if f > threshold:
                 return f
 
@@ -53,6 +54,8 @@ class IDAStarPet(BasePet):
             min_threshold = float('inf')
 
             for neighbor, cost in self.graph.neighbors(current):
+                if cost == float('inf'):
+                    continue
                 if neighbor in path:
                     continue
 
@@ -71,11 +74,8 @@ class IDAStarPet(BasePet):
 
         while True:
             result = search([start], 0, threshold)
-
             if isinstance(result, list):
                 return result
-
             if result == float('inf'):
                 return None
-
             threshold = result

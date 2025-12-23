@@ -8,33 +8,36 @@ class BFSPet(BasePet):
     def suggest_next(self, start, goal):
         """
         Suggests the next node to move towards from start to goal using BFS.
+        Dynamically adapts to blocked nodes.
         """
-        self.reset()
+        self.reset()  # clear visited & path
 
-        queue = deque()
-        queue.append(start)
+        from collections import deque
+        queue = deque([start])
         came_from = {start: None}
         self.visited.add(start)
 
-        # BFS search
         while queue:
             current = queue.popleft()
-
             if current == goal:
                 break
 
-            for neighbor, _ in self.graph.neighbors(current):
+            for neighbor, cost in self.graph.neighbors(current):
+                # Skip blocked edges or blocked nodes
+                if cost == float('inf') or len(self.graph.neighbors(neighbor)) == 0:
+                    continue
                 if neighbor not in came_from:
                     came_from[neighbor] = current
                     queue.append(neighbor)
                     self.visited.add(neighbor)
 
-        # If goal not reached
         if goal not in came_from:
+            # No path exists
             self.last_message = f"No path found from {start} to {goal}."
+            self.path = []  # reset path
             return None
 
-        # Reconstruct path
+        # Reconstruct path dynamically
         path = []
         node = goal
         while node is not None:
@@ -43,6 +46,7 @@ class BFSPet(BasePet):
         path.reverse()
         self.path = path
 
-        # Simply return the next node
+        # Return the next node dynamically
         next_node = path[1] if len(path) > 1 else goal
         return next_node
+

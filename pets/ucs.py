@@ -21,12 +21,17 @@ class UCSPet(BasePet):
                 break
 
             for neighbor, weight in self.graph.neighbors(current):
+                # Skip blocked edges or blocked nodes
+                if weight == float('inf') or len(self.graph.neighbors(neighbor)) == 0:
+                    continue
+
                 new_cost = current_cost + weight
                 if neighbor not in cost_so_far or new_cost < cost_so_far[neighbor]:
                     cost_so_far[neighbor] = new_cost
                     heapq.heappush(frontier, (new_cost, neighbor))
                     came_from[neighbor] = current
                     self.visited.add(neighbor)
+
 
         # If goal not reached
         if goal not in came_from:
