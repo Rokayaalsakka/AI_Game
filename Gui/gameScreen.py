@@ -11,32 +11,84 @@ from graphs.graph import Graph
 from pets.PetRecommendations import PetRecommendations
 from stats.stats_manager import StatsManager
 
-# 1. PATH SETUP (Adjusted to look in the root folder)
+# ===================== PATH SETUP =====================
 SCRIPT_DIR = os.path.dirname(__file__)
-BASE_DIR = os.path.dirname(SCRIPT_DIR) # Goes up to 'Som3a Wal Asdeka2 Gui'
-
-# 1. Get the directory where gui.py sits (.../gui/)
+BASE_DIR = os.path.dirname(SCRIPT_DIR)
 GUI_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# 2. Join that with the Utilities folder
-MAP_PATH   = os.path.join(GUI_DIR, 'Utilities', 'map.png')
-STAND_PATH = os.path.join(GUI_DIR, 'Utilities', 'standing.png')
-WALK_PATH  = os.path.join(GUI_DIR, 'Utilities', 'walking.png')
-MUSIC_PATH = os.path.join(GUI_DIR, 'Utilities', 'walking.mp3')
-SPEECH_BOX_PATH = os.path.join(GUI_DIR, 'Utilities', 'MessageBox.png')
+UTILS_DIR = os.path.join(GUI_DIR, "Utilities")
+SPEECH_BOX_PATH = os.path.join(UTILS_DIR, "MessageBox.png")
 
 PET_IMAGES = {
-    "BFS Pet": "BFS2.png",
-    "DFS Pet": "DFS2.png",
-    "A* Pet": "Astar2.png",
-    "Greedy Pet": "Greedy2.png",
-    "IDA* Pet": "IDA2.png",
-    "UCS Pet": "UCS2.png"
+    "BFS Pet": "1.png",
+    "DFS Pet": "2.png",
+    "A* Pet": "3.png",
+    "Greedy Pet": "4.png",
+    "IDA* Pet": "5.png",
+    "UCS Pet": "6.png"
 }
 
+# ===================== MAP CONFIGS =====================
+MAP_CONFIGS = {
 
-# 2. COLOR PALETTE & CONFIG
-COLOR_ORIGINAL_BG     = (23, 156, 255)
+    "maps/map.json": {
+        "map_image": "map.png",
+        "standing": "standing.png",
+        "walking": "walking.png",
+        "music": "walking.mp3",
+        "bg_color": (23, 156, 255),
+        "flash_colors": [
+            (23, 156, 255),
+            (255, 100, 100),
+            (100, 255, 100),
+            (200, 100, 255)
+        ],
+        "walkable_colors": {
+            (76, 77, 77),
+            (224, 217, 203)
+        },
+        "spawn": (5815, 3803),
+        "win_bg": "winningmap1.png",
+        "lose_bg": "losingmap1.png"
+    },
+
+    "maps/map1.json": {
+        "map_image": "WeddingMap.png",
+        "standing": "weddingStanding.png",
+        "walking": "weddingWalking.png",
+        "music": "wedding.mp3",
+        "bg_color": (255, 200, 220),
+        "flash_colors": [
+            (255, 180, 200),
+            (255, 220, 240)
+        ],
+        "walkable_colors": {
+            (230, 210, 200),   # light tiles
+            (200, 180, 170)    # carpet
+        },
+        "spawn": (3162, 3199),
+        "win_bg": "winningmap2.png",
+        "lose_bg": "losingmap2.png"
+
+    },
+
+
+    }
+
+
+# ===================== DEFAULT FALLBACK =====================
+DEFAULT_MAP = MAP_CONFIGS["maps/map.json"]
+
+MAP_PATH   = os.path.join(UTILS_DIR, DEFAULT_MAP["map_image"])
+STAND_PATH = os.path.join(UTILS_DIR, DEFAULT_MAP["standing"])
+WALK_PATH  = os.path.join(UTILS_DIR, DEFAULT_MAP["walking"])
+MUSIC_PATH = os.path.join(UTILS_DIR, DEFAULT_MAP["music"])
+
+COLOR_ORIGINAL_BG = DEFAULT_MAP["bg_color"]
+FLASH_COLORS = DEFAULT_MAP["flash_colors"]
+WALKABLE_COLORS = DEFAULT_MAP["walkable_colors"]
+
+# ===================== UI COLORS (GLOBAL) =====================
 COLOR_BTN             = (226, 90, 86)
 COLOR_BTN_HOVER       = (240, 110, 105)
 COLOR_VIEWPORT_BORDER = (255, 255, 255)
@@ -46,13 +98,6 @@ COLOR_PLAYER_DOT      = (255, 255, 0)
 COLOR_CLOSE_X         = (50, 50, 50)
 COLOR_TEXT_UI         = (255, 255, 255)
 
-FLASH_COLORS = [(23, 156, 255), (255, 100, 100), (100, 255, 100), (200, 100, 255)]
-
-# WALKABLE ROAD COLORS (RGB)
-WALKABLE_COLORS = {
-    (76, 77, 77),     # #4c4d4d
-    (224, 217, 203)   # #e0d9cb
-}
 
 
 def start_game(username, map_file, mode, pet_name):
@@ -63,6 +108,7 @@ def start_game(username, map_file, mode, pet_name):
     graph = Graph()
     map_path = os.path.join(BASE_DIR, map_file)
     graph.load_from_json(map_path)
+    map_cfg = MAP_CONFIGS.get(map_file, DEFAULT_MAP)
 
     start_time = time.time()                # <-- Track start time
     current_pet_name = pet_name
@@ -107,7 +153,9 @@ def start_game(username, map_file, mode, pet_name):
     # ---------------- ASSETS ----------------
     zoom_factor = 1
 
-    img = pygame.image.load(MAP_PATH).convert()
+    map_img_path = os.path.join(GUI_DIR, "Utilities", map_cfg["map_image"])
+    img = pygame.image.load(map_img_path).convert()
+
     map_img = pygame.transform.scale(
         img,
         (int(img.get_width() * zoom_factor), int(img.get_height() * zoom_factor))
@@ -118,8 +166,12 @@ def start_game(username, map_file, mode, pet_name):
         img = pygame.image.load(path).convert_alpha()
         return pygame.transform.scale(img, (100, 100))
 
-    char_standing = load_char_img(STAND_PATH)
-    char_walking = load_char_img(WALK_PATH)
+    char_standing = load_char_img(
+    os.path.join(GUI_DIR, "Utilities", map_cfg["standing"])
+    )
+    char_walking = load_char_img(
+        os.path.join(GUI_DIR, "Utilities", map_cfg["walking"])
+    )
 
     world_w, world_h = map_img.get_size()
 
@@ -131,6 +183,8 @@ def start_game(username, map_file, mode, pet_name):
 
 
     def is_walkable(world_x, world_y):
+        walkable_colors = map_cfg["walkable_colors"]
+
         map_x = int(world_x / zoom_factor)
         map_y = int(world_y / zoom_factor)
 
@@ -139,30 +193,42 @@ def start_game(username, map_file, mode, pet_name):
 
         r, g, b = img.get_at((map_x, map_y))[:3]
 
+        # 1️⃣ Explicit map-defined walkable colors
+        if (r, g, b) in walkable_colors:
+            return True
+
+        # 2️⃣ Existing gray-road logic (UNCHANGED)
         gray_tolerance = 18
         if abs(r - g) <= gray_tolerance and abs(r - b) <= gray_tolerance:
             return True
 
+        # 3️⃣ Existing brightness logic (UNCHANGED)
         brightness = (r + g + b) / 3
         if brightness > 180:
             return True
 
         return False
 
+
     # ---------------- MUSIC ----------------
     music_loaded = False
-    if os.path.exists(MUSIC_PATH):
-        pygame.mixer.music.load(MUSIC_PATH)
+    music_path = os.path.join(GUI_DIR, "Utilities", map_cfg["music"])
+    if os.path.exists(music_path):
+        pygame.mixer.music.load(music_path)
         pygame.mixer.music.set_volume(0.5)
         pygame.mixer.music.play(-1)
         pygame.mixer.music.pause()
         music_loaded = True
 
     # ---------------- STATE ----------------
-    player_pos = pygame.Vector2(5815,3803)
+    player_pos = pygame.Vector2(*map_cfg["spawn"])
+
     camera_pos = pygame.Vector2(0, 0)
 
+    COLOR_ORIGINAL_BG = map_cfg["bg_color"]
+    FLASH_COLORS = map_cfg["flash_colors"]
     current_bg_color = COLOR_ORIGINAL_BG
+
     last_color_change = 0
     color_index = 0
 
@@ -231,11 +297,35 @@ def start_game(username, map_file, mode, pet_name):
                     player_won=False,
                     time_taken=time_taken
                 )
-                pygame.quit()
+                #pygame.quit()
                 return
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if back_btn_rect.collidepoint(event.pos):
-                    return "BACK" # Return a value to the caller function
+                    # Player quits -> count as a loss
+                    end_time = time.time()
+                    time_taken = end_time - start_time
+                    stats_manager.update_after_game(
+                        map_id=map_file,
+                        mode=mode,
+                        pet_name=current_pet_name,
+                        player_won=False,   # LOSS
+                        time_taken=time_taken
+                    )
+                    # Open win/lose screen with lose background
+                    map_cfg = MAP_CONFIGS.get(map_file, DEFAULT_MAP)
+                    from Gui.winlosemapnormal import win_lose_map_screen  # <-- import your screen
+                    pygame.mixer.music.stop() 
+                    result = win_lose_map_screen(
+                        mode=mode,
+                        map_file=map_file,
+                        map_cfg=map_cfg,   
+                        player_won=False,
+                        pet_name=current_pet_name,
+                        username=username
+                    )
+        
+                    return result
+
                 if view_btn_rect.collidepoint(mouse_pos) and not show_map_overlay:
                     show_map_overlay = True
                 elif show_map_overlay and close_btn_rect.collidepoint(mouse_pos):
@@ -278,6 +368,20 @@ def start_game(username, map_file, mode, pet_name):
             )
             print("Goal reached! Stats updated.")
             running = False   # exit loop after updating stats
+            pygame.mixer.music.stop() 
+            from Gui.winlosemapnormal import win_lose_map_screen
+            map_cfg = MAP_CONFIGS.get(map_file, DEFAULT_MAP)
+            result = win_lose_map_screen(
+                mode=mode,
+                map_file=map_file,
+                map_cfg=map_cfg, 
+                player_won=True,
+                pet_name=current_pet_name,
+                username=username
+            )
+            
+            return result
+
 
         # ---- PET STATE ----
         pet_message = None
@@ -338,7 +442,7 @@ def start_game(username, map_file, mode, pet_name):
         back_color = COLOR_BTN_HOVER if back_btn_rect.collidepoint(mouse_pos) else COLOR_BTN
         pygame.draw.rect(main_screen, back_color, back_btn_rect, border_radius=10)
 
-        back_text = font.render("BACK", True, (255, 255, 255))
+        back_text = font.render("Quit", True, (255, 255, 255))
         main_screen.blit(
             back_text,
             back_text.get_rect(center=back_btn_rect.center)

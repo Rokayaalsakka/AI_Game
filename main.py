@@ -23,6 +23,7 @@ def main():
             return
 
         print(f"Selected mode: {mode}")
+
         # ---------- 3. MAP SELECTION ----------
         map_file = map_select_screen(mode)
         if not map_file:
@@ -42,8 +43,10 @@ def main():
             )
 
             # Handle internal restart/back logic from killer mode
-            if result in ["restart", "modes"]:
-                continue
+            if result == "EXIT":
+                return  # exit program
+            elif result in ["restart", "modes"]:
+                continue  # go back to mode selection
             return
 
         elif mode == "race":
@@ -65,12 +68,17 @@ def main():
                 continue  # go back to map selection
 
             # Start normal game
-            start_game(
+            result = start_game(
                 username=username,
                 map_file=map_file,
                 mode=mode,
                 pet_name=pet_name
             )
+
+            if result == "EXIT":
+                return  # exit the entire program
+            elif result == "MAIN_MENU":
+                continue  # go back to mode selection
 
 if __name__ == "__main__":
     main()

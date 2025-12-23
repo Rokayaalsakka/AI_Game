@@ -5,8 +5,18 @@ import os
 from Gui.PetsScreen import pet_selection_window
 
 
+# ---------- MAP-BASED PLAYER SCREEN CONFIG ----------
+PLAYER_SCREEN_CONFIG = {
+    "maps/map.json": {
+        "background": "PlayerScreen1Background.png"
+    },
+    "maps/map1.json": {
+        "background": "weddingplayerbackground.png"
+    }
+}
+
+
 def player_screen(username, map_file, mode="normal"):
-          # close any existing window
     pygame.init()
     pygame.mixer.init()
 
@@ -15,23 +25,28 @@ def player_screen(username, map_file, mode="normal"):
     pygame.display.set_caption("Player Setup")
     clock = pygame.time.Clock()
 
-    
     BTN_COLOR = (226, 90, 86)
     BTN_HOVER = (240, 110, 105)
     BTN_DISABLED = (120, 120, 120)
     BORDER_COLOR = (255, 255, 255)
     TEXT_COLOR = (255, 255, 255)
 
+    # ---------- LOAD MAP CONFIG ----------
+    
+    map_cfg = PLAYER_SCREEN_CONFIG.get(
+        map_file,
+        PLAYER_SCREEN_CONFIG["maps/map.json"]
+    )
+
     # ---------- BACKGROUND ----------
     bg = pygame.image.load(
-        os.path.join("Gui", "Utilities", "PlayerScreen1Background.png")
+        os.path.join("Gui", "Utilities", map_cfg["background"])
     ).convert_alpha()
     bg = pygame.transform.scale(bg, (WIDTH, HEIGHT))
 
     # ---------- FONT ----------
     font_path = os.path.join("Gui", "Utilities", "PressStart2P-Regular.ttf")
     font = pygame.font.Font(font_path, 20)
-    # smaller font for informational labels
     small_font = pygame.font.Font(font_path, 14)
 
     # ---------- STATE ----------
@@ -39,11 +54,7 @@ def player_screen(username, map_file, mode="normal"):
 
     # ---------- BUTTONS ----------
     back_btn = pygame.Rect(40, 40, 120, 50)
-
-    # bottom-left
     stats_btn = pygame.Rect(60, HEIGHT - 95, 260, 60)
-
-    # bottom-right
     choose_pet_btn = pygame.Rect(WIDTH - 320, HEIGHT - 170, 260, 60)
     play_btn = pygame.Rect(WIDTH - 320, HEIGHT - 95, 260, 60)
 
@@ -67,13 +78,11 @@ def player_screen(username, map_file, mode="normal"):
     while running:
         screen.blit(bg, (0, 0))
 
-        # BUTTONS
         draw_button(back_btn, "BACK")
         draw_button(stats_btn, "PLAYER STATS")
         draw_button(choose_pet_btn, "CHOOSE PET")
         draw_button(play_btn, "PLAY", pet_name is not None)
 
-        # INFO (above pet buttons)
         if pet_name:
             info = small_font.render(f"Pet: {pet_name}", True, TEXT_COLOR)
         else:
@@ -81,7 +90,6 @@ def player_screen(username, map_file, mode="normal"):
 
         screen.blit(info, (WIDTH - 320, HEIGHT - 210))
 
-        # EVENTS
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()

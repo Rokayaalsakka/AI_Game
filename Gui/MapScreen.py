@@ -91,7 +91,7 @@ def map_select_screen(mode="normal"):
                 "image": pygame.image.load(
                     os.path.join("Gui", "Utilities", "WeddingMap.png")
                 ).convert_alpha(),
-                "file": "maps/WeddingMap.json"
+                "file": "maps/map1.json"
             }
         ]
 
