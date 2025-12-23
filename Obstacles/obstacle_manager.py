@@ -76,7 +76,7 @@ class ObstacleManager:
         return True
 
     # ---------------- SPAWNING ----------------
-    def spawn_obstacle(self, is_walkable_func=None):
+    def spawn_obstacle(self, player_pos, is_walkable_func=None):
         if len(self.obstacles) >= self.MAX_OBSTACLES:
             return
 
@@ -84,6 +84,8 @@ class ObstacleManager:
         available_nodes = []
         for node in self.graph.nodes:
             x, y = self.node_to_world(node)
+            if self.distance_xy(x, y, player_pos.x, player_pos.y) < 150:
+                continue
             if not self.safe_position(x, y):
                 continue
             if any(self.distance_xy(x, y, o.x, o.y) < 80 for o in self.obstacles):
@@ -158,7 +160,7 @@ class ObstacleManager:
             self.block_edges_for_obstacle(obs)
 
     # ---------------- UPDATE ----------------
-    def update(self, is_walkable_func=None):
+    def update(self, player_pos, is_walkable_func=None):
         now = time.time()
         self.graph.reset_edges()
         if hasattr(self.graph, "unblock_all_nodes"):
@@ -166,7 +168,7 @@ class ObstacleManager:
 
         # Spawn new obstacle if cooldown passed
         if now - self.last_spawn_time > self.spawn_cooldown:
-            self.spawn_obstacle(is_walkable_func)
+            self.spawn_obstacle(player_pos,is_walkable_func)
             self.last_spawn_time = now
 
         # Remove expired obstacles

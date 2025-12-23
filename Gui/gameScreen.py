@@ -456,7 +456,7 @@ def start_game(username, map_file, mode, pet_name):
             current_char_img = pygame.transform.flip(current_char_img, True, False)
 
         # ------------------ OBSTACLE SPAWN & UPDATE ------------------
-        obstacle_manager.update(is_walkable_func=is_walkable)
+        obstacle_manager.update(player_pos, is_walkable_func=is_walkable)
         # ------------------ UPDATE CURRENT NODE ------------------
         current_node = get_current_node(player_pos, graph)
         goal = graph.goal
