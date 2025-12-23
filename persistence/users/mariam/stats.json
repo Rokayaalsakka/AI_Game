@@ -8,11 +8,18 @@
             "best_opponent": "Greedy Pet"
         },
         "maps/map1.json|killer": {
-            "games_played": 16,
+            "games_played": 17,
             "games_won": 1,
-            "games_lost": 15,
+            "games_lost": 16,
             "best_time": 12.247627973556519,
             "best_opponent": "Killer"
+        },
+        "maps/map.json|race": {
+            "games_played": 2,
+            "games_won": 0,
+            "games_lost": 2,
+            "best_time": null,
+            "best_opponent": null
         }
     },
     "pet_stats": {
@@ -21,6 +28,18 @@
             "games_won": 1,
             "games_lost": 0,
             "best_time": 34.05714964866638
+        },
+        "IDA* Pet|race": {
+            "games_used": 1,
+            "games_won": 1,
+            "games_lost": 0,
+            "best_time": 25.179988145828247
+        },
+        "BFS Pet|race": {
+            "games_used": 1,
+            "games_won": 1,
+            "games_lost": 0,
+            "best_time": 23.816022634506226
         }
     },
     "killer_stats": {

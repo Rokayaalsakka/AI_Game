@@ -16,8 +16,8 @@ GUI_DIR = os.path.dirname(os.path.abspath(__file__))
 
 MAP_PATH = os.path.join(GUI_DIR, "Utilities", "killerMap1 (1).png")
 
-KILLER_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "killer_standing.png")
-KILLER_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "killer_walking.png")
+KILLER_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "killer_standing2.png")
+KILLER_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "killer_walking2.png")
 KILLER_THEME_PATH = os.path.join(GUI_DIR, "Utilities", "killerTheme.mp3")
 
 COLOR_BTN = (226, 90, 86)

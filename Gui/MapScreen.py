@@ -91,7 +91,7 @@ def map_select_screen(mode="normal"):
                 "image": pygame.image.load(
                     os.path.join("Gui", "Utilities", "WeddingMap.png")
                 ).convert_alpha(),
-                "file": "maps/WeddingMap.json"
+                "file": "maps/map1.json"
             }
         ]
 
@@ -110,6 +110,7 @@ def map_select_screen(mode="normal"):
     left_btn = pygame.Rect(220, MAP_Y - 30, 60, 60)
     right_btn = pygame.Rect(920, MAP_Y - 30, 60, 60)
     choose_btn = pygame.Rect(WIDTH // 2 - 150, HEIGHT - 130, 300, 60)
+    back_btn = pygame.Rect(20, HEIGHT - 70, 150, 50)
 
     def draw_button(rect, text):
         hovered = rect.collidepoint(pygame.mouse.get_pos())
@@ -167,6 +168,7 @@ def map_select_screen(mode="normal"):
         draw_button(left_btn, "<")
         draw_button(right_btn, ">")
         draw_button(choose_btn, "CHOOSE")
+        draw_button(back_btn, "BACK")
 
         # EVENTS
         for event in pygame.event.get():
@@ -186,6 +188,9 @@ def map_select_screen(mode="normal"):
                 if choose_btn.collidepoint(event.pos):
                     play_click()
                     return maps[current]["file"]
+                if back_btn.collidepoint(event.pos):  # BACK button clicked
+                    play_click()
+                    return None
 
         pygame.display.flip()
         clock.tick(60)

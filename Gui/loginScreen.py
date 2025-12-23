@@ -37,6 +37,7 @@ try:
     font = pygame.font.Font('Gui/Utilities/PressStart2P-Regular.ttf', 18)
     btn_font = pygame.font.Font('Gui/Utilities/PressStart2P-Regular.ttf', 22)
 except:
+    bg_img = pygame.Surface((WIDTH, HEIGHT)); bg_img.fill((0, 0, 0))
     eye_open = pygame.Surface((30, 30)); eye_open.fill((0, 255, 0))
     eye_closed = pygame.Surface((30, 30)); eye_closed.fill((255, 0, 0))
     font = pygame.font.SysFont('Arial', 20, bold=True)
@@ -121,12 +122,17 @@ def login_screen():
                                     return user_text  # return the logged-in username
                                 else: 
                                     login_msg = "WRONG DETAILS"
-                            else:
+                            else:                    
                                 if signup_user(user_text, pass_text): 
                                     if start_jingle: start_jingle.fadeout(1000)
-                                    login_msg = "ACCOUNT CREATED!"
+                                    # Automatically log the user in after signup
+                                    if login_user(user_text, pass_text):
+                                        return user_text  # start the game immediately
+                                    else:
+                                        login_msg = "ERROR LOGGING IN"
                                 else: 
                                     login_msg = "USER EXISTS"
+
 
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_BACKSPACE:

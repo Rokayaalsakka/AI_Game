@@ -1,5 +1,6 @@
 import math
 import json
+from collections import deque
 class Graph:
     def __init__(self):
         self.adjacency_list = {}
@@ -40,12 +41,25 @@ class Graph:
             (n, c + extra_cost) if n == v else (n, c)
             for n, c in self.adjacency_list[u]
         ]
+    def block_node(self, node_id):
+        """Mark node as impassable by setting all edges to/from it as infinite cost"""
+        # Outgoing edges
+        self.adjacency_list[node_id] = [
+            (n, math.inf) for n, _ in self.adjacency_list[node_id]
+        ]
+        # Incoming edges
+        for source in self.adjacency_list:
+            self.adjacency_list[source] = [
+                (n, math.inf) if n == node_id else (n, c)
+                for n, c in self.adjacency_list[source]
+            ]
 
-    def block_edge(self, from_node, to_node):
-        if from_node in self.adjacency_list:
-            self.adjacency_list[from_node] = [
-                (n, math.inf) if n == to_node else (n, c)
-                for n, c in self.adjacency_list[from_node]
+    def block_edge(self, u, v):
+        """Set cost to infinity so pathfinders avoid it."""
+        if u in self.adjacency_list:
+            self.adjacency_list[u] = [
+                (n, math.inf) if n == v else (n, c)
+                for n, c in self.adjacency_list[u]
             ]
 
     def reset_edges(self):
@@ -73,4 +87,41 @@ class Graph:
         # --- Start & Goal ---
         self.start = data.get("start")
         self.goal = data.get("goal")
+        
+    def has_path_avoiding(self, blocked_positions):
+        """
+        Check if a path exists from start to goal while avoiding blocked_positions.
+        blocked_positions: set of (x, y) coordinates of obstacles
+        Returns True if a path exists, False otherwise.
+        """
+
+
+        if self.start is None or self.goal is None:
+            return False
+
+        visited = set()
+        queue = deque([self.start])
+
+        while queue:
+            node = queue.popleft()
+            if node == self.goal:
+                return True
+
+            visited.add(node)
+
+            for neighbor, _ in self.adjacency_list.get(node, []):
+                if neighbor in visited:
+                    continue
+
+                # Check if neighbor's position is blocked
+                x, y = self.nodes[neighbor]["x"], self.nodes[neighbor]["y"]
+                if (int(x), int(y)) in blocked_positions:
+                    continue
+
+                queue.append(neighbor)
+
+        return False
+    def unblock_all_nodes(self):
+        """Restore all nodes to original edges."""
+        self.adjacency_list = {k: list(v) for k, v in self.original_edges.items()}
 

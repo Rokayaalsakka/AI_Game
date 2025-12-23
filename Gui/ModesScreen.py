@@ -41,12 +41,12 @@ def modes_screen():
     mode_backgrounds = {}
     for mode in modes:
         img = pygame.image.load(
-            os.path.join("Gui", "Utilities", f"{mode.capitalize()}Mode.png")
+            os.path.join("Gui", "Utilities", f"{mode.capitalize()}Background.png")
         ).convert_alpha()
         mode_backgrounds[mode] = pygame.transform.scale(img, (WIDTH, HEIGHT))
 
     # ---------- LOAD BUTTON IMAGES ----------
-    btn_size = 500
+    btn_size = 400
     mode_buttons = {}
     for mode in modes:
         img = pygame.image.load(
@@ -57,11 +57,11 @@ def modes_screen():
     # ---------- SLIDER ANIMATION ----------
     slide_offset = 0
     SLIDE_SPEED = 25
-    spacing = 450
+    spacing = 400
 
     def draw_slider(offset):
         center_x = WIDTH // 2
-        center_y = HEIGHT // 2 + 20
+        center_y = HEIGHT // 2 - 50
 
         for i, mode in enumerate(modes):
             pos = i - current_index + offset

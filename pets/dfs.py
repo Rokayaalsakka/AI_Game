@@ -21,11 +21,17 @@ class DFSPet(BasePet):
             if current == goal:
                 break
 
-            for neighbor, _ in self.graph.neighbors(current):
-                if neighbor not in came_from:
-                    came_from[neighbor] = current
-                    stack.append(neighbor)
-                    self.visited.add(neighbor)
+            for neighbor, cost in self.graph.neighbors(current):
+                # Skip blocked edges or blocked nodes dynamically
+                if cost == float('inf'):
+                    continue
+                if neighbor in self.visited:
+                    continue
+                came_from[neighbor] = current
+                stack.append(neighbor)
+                self.visited.add(neighbor)
+
+
 
         # If goal not reached
         if goal not in came_from:
@@ -44,3 +50,4 @@ class DFSPet(BasePet):
         # Return the next node
         next_node = path[1] if len(path) > 1 else goal
         return next_node
+

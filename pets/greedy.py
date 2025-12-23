@@ -18,11 +18,10 @@ class GreedyPet(BasePet):
         self.goal = goal  # update goal dynamically
 
         frontier = []
-        # In Greedy BFS, priority = heuristic only
         heapq.heappush(frontier, (self.heuristic(start), start))
 
         came_from = {start: None}
-        visited = set()
+        self.visited = set()
 
         while frontier:
             _, current = heapq.heappop(frontier)
@@ -30,18 +29,20 @@ class GreedyPet(BasePet):
             if current == goal:
                 break
 
-            visited.add(current)
+            self.visited.add(current)
 
             for neighbor, cost in self.graph.neighbors(current):
-                if neighbor in visited:
+                if cost == float('inf'):
+                    continue
+                if neighbor in self.visited:
                     continue
                 heapq.heappush(frontier, (self.heuristic(neighbor), neighbor))
                 if neighbor not in came_from:
                     came_from[neighbor] = current
 
-        # If no path found
         if goal not in came_from:
             self.last_message = f"No path found from {start} to {goal}."
+            self.path = []
             return None
 
         # Reconstruct path
@@ -53,11 +54,6 @@ class GreedyPet(BasePet):
         path.reverse()
         self.path = path
 
-        if len(path) < 2:
-            self.last_message = f"You're already at {goal}!"
-            return None
-
-        next_node = path[1]  # next suggested node
+        next_node = path[1] if len(path) > 1 else goal
         self.last_message = f"From {start}, go to {next_node}."
-
         return next_node

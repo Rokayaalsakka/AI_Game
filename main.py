@@ -1,11 +1,10 @@
-
-
 from Gui.loginScreen import login_screen
 from Gui.ModesScreen import modes_screen
 from Gui.MapScreen import map_select_screen
+from Gui.PlayerScreen1 import player_screen
 from Gui.gameScreen import start_game
-from Gui.PetsScreen import pet_selection_window
-from Gui.killerGame import start_killer_mode
+from Gui.killerGame2 import start_killer_mode
+from Gui.RaceModeScreen import start_race_mode
 
 def main():
     # ---------- 1. LOGIN ----------
@@ -33,18 +32,9 @@ def main():
 
         print(f"Selected map file: {map_file}")
 
-        # ---------- 4. PET SELECTION ----------
-        pet_name = None
-        if mode != "killer":
-            pet_name = pet_selection_window(username, mode)
-            if not pet_name:
-                print("Pet selection cancelled.")
-                continue
-
-        print(f"Selected pet: {pet_name}")
-
-        # ---------- 5. START GAME ----------
+        # ---------- 4. START GAME OR PLAYER SCREEN ----------
         if mode == "killer":
+            # Killer mode starts immediately
             result = start_killer_mode(
                 username=username,
                 map_file=map_file,
@@ -52,21 +42,43 @@ def main():
                 ai_depth=3
             )
 
-            if result == "restart":
-                continue
-
-            if result == "modes":
-                continue
-
+            # Handle internal restart/back logic from killer mode
+            if result == "EXIT":
+                return  # exit program
+            elif result in ["restart", "modes"]:
+                continue  # go back to mode selection
             return
 
-        else:
-            start_game(
+        elif mode == "race":
+            pet_name = player_screen(username, map_file, mode)
+            if pet_name == "BACK":
+                continue
+            
+            start_race_mode(
                 username=username,
                 map_file=map_file,
                 mode=mode,
                 pet_name=pet_name
             )
+
+        elif mode == "educational":
+            # Normal mode → show PlayerScreen1
+            pet_name = player_screen(username, map_file, mode)
+            if pet_name == "BACK":
+                continue  # go back to map selection
+
+            # Start normal game
+            result = start_game(
+                username=username,
+                map_file=map_file,
+                mode=mode,
+                pet_name=pet_name
+            )
+
+            if result == "EXIT":
+                return  # exit the entire program
+            elif result == "MAIN_MENU":
+                continue  # go back to mode selection
 
 if __name__ == "__main__":
     main()
