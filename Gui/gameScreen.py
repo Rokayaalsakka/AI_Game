@@ -515,7 +515,7 @@ def start_game(username, map_file, mode, pet_name):
         back_color = COLOR_BTN_HOVER if back_btn_rect.collidepoint(mouse_pos) else COLOR_BTN
         pygame.draw.rect(main_screen, back_color, back_btn_rect, border_radius=10)
 
-        back_text = font.render("BACK", True, (255, 255, 255))
+        back_text = font.render("Quit", True, (255, 255, 255))
         main_screen.blit(
             back_text,
             back_text.get_rect(center=back_btn_rect.center)

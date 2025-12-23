@@ -3,7 +3,7 @@ import sys
 import os
 
 from Gui.PetsScreen import pet_selection_window
-
+from Gui.PlayerStatsScreen import player_stats_screen
 
 # ---------- MAP-BASED PLAYER SCREEN CONFIG ----------
 PLAYER_SCREEN_CONFIG = {
@@ -101,7 +101,7 @@ def player_screen(username, map_file, mode="normal"):
                     return "BACK"
 
                 if stats_btn.collidepoint(event.pos):
-                    print("Player stats screen coming soon 👀")
+                    player_stats_screen(username, map_file, mode)
 
                 if choose_pet_btn.collidepoint(event.pos):
                     pet = pet_selection_window(username, mode, map_file)

@@ -122,12 +122,17 @@ def login_screen():
                                     return user_text  # return the logged-in username
                                 else: 
                                     login_msg = "WRONG DETAILS"
-                            else:
+                            else:                    
                                 if signup_user(user_text, pass_text): 
                                     if start_jingle: start_jingle.fadeout(1000)
-                                    login_msg = "ACCOUNT CREATED!"
+                                    # Automatically log the user in after signup
+                                    if login_user(user_text, pass_text):
+                                        return user_text  # start the game immediately
+                                    else:
+                                        login_msg = "ERROR LOGGING IN"
                                 else: 
                                     login_msg = "USER EXISTS"
+
 
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_BACKSPACE:

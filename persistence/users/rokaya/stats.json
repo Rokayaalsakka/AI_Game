@@ -1,9 +1,9 @@
 {
     "player_stats": {
         "maps/map.json|educational": {
-            "games_played": 1,
+            "games_played": 2,
             "games_won": 1,
-            "games_lost": 0,
+            "games_lost": 1,
             "best_time": 111.020592212677,
             "best_opponent": "BFS Pet"
         },
