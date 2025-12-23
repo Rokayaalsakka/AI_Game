@@ -37,6 +37,7 @@ try:
     font = pygame.font.Font('Gui/Utilities/PressStart2P-Regular.ttf', 18)
     btn_font = pygame.font.Font('Gui/Utilities/PressStart2P-Regular.ttf', 22)
 except:
+    bg_img = pygame.Surface((WIDTH, HEIGHT)); bg_img.fill((0, 0, 0))
     eye_open = pygame.Surface((30, 30)); eye_open.fill((0, 255, 0))
     eye_closed = pygame.Surface((30, 30)); eye_closed.fill((255, 0, 0))
     font = pygame.font.SysFont('Arial', 20, bold=True)

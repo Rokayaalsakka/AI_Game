@@ -4,6 +4,7 @@ from Gui.MapScreen import map_select_screen
 from Gui.PlayerScreen1 import player_screen
 from Gui.gameScreen import start_game
 from Gui.killerGame import start_killer_mode
+from Gui.RaceModeScreen import start_race_mode
 
 def main():
     # ---------- 1. LOGIN ----------
@@ -45,7 +46,19 @@ def main():
                 continue
             return
 
-        else:
+        elif mode == "race":
+            pet_name = player_screen(username, map_file, mode)
+            if pet_name == "BACK":
+                continue
+            
+            start_race_mode(
+                username=username,
+                map_file=map_file,
+                mode=mode,
+                pet_name=pet_name
+            )
+
+        elif mode == "educational":
             # Normal mode → show PlayerScreen1
             pet_name = player_screen(username, map_file, mode)
             if pet_name == "BACK":
