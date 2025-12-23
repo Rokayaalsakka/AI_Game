@@ -1,10 +1,10 @@
 {
     "player_stats": {
         "maps/map.json|educational": {
-            "games_played": 41,
-            "games_won": 9,
-            "games_lost": 32,
-            "best_time": 40.06121206283569,
+            "games_played": 39,
+            "games_won": 11,
+            "games_lost": 28,
+            "best_time": 27.317168951034546,
             "best_opponent": "BFS Pet"
         },
         "maps/map.json|race": {
@@ -22,9 +22,9 @@
             "best_opponent": null
         },
         "maps/map1.json|educational": {
-            "games_played": 13,
-            "games_won": 5,
-            "games_lost": 8,
+            "games_played": 16,
+            "games_won": 7,
+            "games_lost": 9,
             "best_time": 14.44628095626831,
             "best_opponent": "BFS Pet"
         }

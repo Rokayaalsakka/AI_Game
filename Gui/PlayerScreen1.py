@@ -104,7 +104,8 @@ def player_screen(username, map_file, mode="normal"):
                     print("Player stats screen coming soon 👀")
 
                 if choose_pet_btn.collidepoint(event.pos):
-                    pet = pet_selection_window(username, mode)
+                    pet = pet_selection_window(username, mode, map_file)
+
                     if pet:
                         pet_name = pet
 

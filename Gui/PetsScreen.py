@@ -20,19 +20,34 @@ PETS = [
 SCREEN_WIDTH = 1200
 SCREEN_HEIGHT = 650
 
-BG_COLOR = (23, 156, 255)  # new background
+PET_SCREEN_CONFIG = {
+    "maps/map.json": {
+        "bg_color": (23, 156, 255)   # blue
+    },
+    "maps/map1.json": {
+        "bg_color": (255, 180, 200)  # wedding / pink
+    }
+}
+
 HOVER_BORDER = (255, 200, 100)
 NORMAL_BORDER = (80, 120, 180)
 BOX_COLOR = (0, 0, 0, 180)  # semi-transparent black for stat boxes
 TEXT_COLOR = (255, 255, 255)
 
-def pet_selection_window(username: str, mode: str):
+def pet_selection_window(username: str, mode: str, map_file: str):
+
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     pygame.display.set_caption("Select Your Pet")
     clock = pygame.time.Clock()
 
     stats_manager = StatsManager(username)
+    cfg = PET_SCREEN_CONFIG.get(
+    map_file,
+        PET_SCREEN_CONFIG["maps/map.json"]
+    )
+
+    BG_COLOR = cfg["bg_color"]
 
     # ---------- LOAD FONTS ----------
     font_path = os.path.join(UTILS_DIR, "PressStart2P-Regular.ttf")
