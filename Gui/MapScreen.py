@@ -67,14 +67,14 @@ def map_select_screen(mode="normal"):
                 "image": pygame.image.load(
                     os.path.join("Gui", "Utilities", "KillerMap1.png")
                 ).convert_alpha(),
-                "file": "maps/killerMap1.json"
+                "file": "maps/KillerMap1.json"
             },
             {
                 "name": "Zombie Map",
                 "image": pygame.image.load(
-                    os.path.join("Gui", "Utilities", "KillerMap1.png")
+                    os.path.join("Gui", "Utilities", "KillerMap2.png")
                 ).convert_alpha(),
-                "file": "maps/ZombieMap.json"
+                "file": "maps/KillerMap2.json"
             }
         ]
     else:

@@ -8,9 +8,9 @@
             "best_opponent": "Greedy Pet"
         },
         "maps/map1.json|killer": {
-            "games_played": 17,
+            "games_played": 19,
             "games_won": 1,
-            "games_lost": 16,
+            "games_lost": 18,
             "best_time": 12.247627973556519,
             "best_opponent": "Killer"
         },
@@ -20,6 +20,34 @@
             "games_lost": 2,
             "best_time": null,
             "best_opponent": null
+        },
+        "maps/killerMap1.json|killer": {
+            "games_played": 10,
+            "games_won": 4,
+            "games_lost": 6,
+            "best_time": 10.054402351379395,
+            "best_opponent": "Killer Mode"
+        },
+        "maps/killerMap2.json|killer": {
+            "games_played": 4,
+            "games_won": 0,
+            "games_lost": 4,
+            "best_time": null,
+            "best_opponent": null
+        },
+        "maps/KillerMap1.json|killer": {
+            "games_played": 11,
+            "games_won": 2,
+            "games_lost": 9,
+            "best_time": 20.095613718032837,
+            "best_opponent": "Killer Mode"
+        },
+        "maps/KillerMap2.json|killer": {
+            "games_played": 15,
+            "games_won": 2,
+            "games_lost": 13,
+            "best_time": 20.808804512023926,
+            "best_opponent": "Killer Mode"
         }
     },
     "pet_stats": {

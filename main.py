@@ -8,7 +8,6 @@ from Gui.RaceModeScreen import start_race_mode
 from Gui.player_select_screen import player_select_screen
 
 def main():
-    # ---------- 1. LOGIN ----------
     username = login_screen()
     if not username:
         print("Login cancelled.")
@@ -17,7 +16,6 @@ def main():
     print(f"Logged in as: {username}")
 
     while True:
-        # ---------- 2. MODE SELECTION ----------
         mode = modes_screen()
         if not mode:
             print("Mode selection cancelled.")
