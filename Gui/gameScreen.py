@@ -172,7 +172,7 @@ def start_game(username, map_file, mode, pet_name):
     overlay_x, overlay_y = (screen_width - overlay_w) // 2, (screen_height - overlay_h) // 2
     overlay_rect = pygame.Rect(overlay_x, overlay_y, overlay_w, overlay_h)
 
-    view_btn_rect = pygame.Rect(screen_width - 250, 20, 220, 60)
+    view_btn_rect = pygame.Rect(screen_width - 250, 20, 150, 60)
     close_btn_rect = pygame.Rect(overlay_x + overlay_w - 50, overlay_y + 10, 40, 40)
     speech_box_img = pygame.image.load(SPEECH_BOX_PATH).convert_alpha()
     speech_box_img = pygame.transform.scale(speech_box_img, (350,200))

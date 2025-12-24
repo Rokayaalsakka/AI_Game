@@ -166,13 +166,10 @@ def start_killer_mode(username, map_file, mode, ai_depth=3, player_id=1):
         return pos + delta.normalize() * speed, False
 
     def end_game(win):
-        StatsManager(username).update_after_game(
-            map_id=map_file,
-            mode=mode,
-            pet_name="Killer Mode",
-            player_won=win,
-            time_taken=time.time() - start_time
-        )
+        stats_manager = StatsManager(username)
+
+        # --- Update killer stats ---
+        stats_manager.update_killer_stats(win)
         theme.stop()
         action = win_loss_screen("win" if win else "lose")
         pygame.quit()

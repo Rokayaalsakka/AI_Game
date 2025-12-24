@@ -4,7 +4,7 @@ from persistence.user_manager import load_user_stats, save_user_stats
 class StatsManager:
     def __init__(self, username: str):
         self.username = username
-
+        
         data = load_user_stats(username)
 
         self.player_stats = data.get("player_stats", {})
@@ -50,7 +50,8 @@ class StatsManager:
             }
 
         return self.pet_stats[key]
-
+    def get_killer_stats(self):
+        return self.killer_stats
     # ---------------- GAME UPDATE ----------------
     def update_after_game(
         self,
@@ -94,6 +95,8 @@ class StatsManager:
             self.killer_stats["losses"] += 1
 
         self.save_all()
+        print("AFTER:", self.killer_stats)
+
 
     # ---------------- DERIVED STATS ----------------
     def get_pet_accuracy(self, pet_name: str, mode: str) -> float:

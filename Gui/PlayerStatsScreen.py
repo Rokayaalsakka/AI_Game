@@ -18,7 +18,16 @@ PLAYER_SCREEN_CONFIG = {
         "row_gap": 70,
         "left_col_offset": -420,
         "right_col_offset": 160
+    },
+    "maps/killermap1.png": {
+        "background": "KillerBackgroundMap.png",
+        "text_color": (220, 50, 50),  # Red
+        "row_gap": 80,
+        "left_col_offset": -400,
+        "right_col_offset": 140,
+        "dark_mode": True
     }
+
 }
 
 
@@ -31,8 +40,13 @@ def player_stats_screen(username, map_file, mode):
     pygame.display.set_caption("Player Stats")
     clock = pygame.time.Clock()
 
-    BTN_COLOR = (226, 90, 86)
-    BTN_HOVER = (240, 110, 105)
+    # ---------- BUTTON COLORS ----------
+    if mode.lower() == "killer":
+        BTN_COLOR = (200, 30, 30)        # Red
+        BTN_HOVER = (255, 60, 60)        # Lighter red when hovered
+    else:
+        BTN_COLOR = (226, 90, 86)        # Default
+        BTN_HOVER = (240, 110, 105)
     BORDER_COLOR = (255, 255, 255)
     BACK_TEXT_COLOR = (255, 255, 255)  # white
 
@@ -59,10 +73,11 @@ def player_stats_screen(username, map_file, mode):
     font_path = os.path.join("Gui", "Utilities", "PressStart2P-Regular.ttf")
     font = pygame.font.Font(font_path, 20)
     small_font = pygame.font.Font(font_path, 14)
-
+    killer_font = pygame.font.Font(font_path, 32)  # <-- BIGGER font for killer mode
     # ---------- LOAD STATS ----------
     stats = StatsManager(username)
-    player_stats = stats.get_player_stats(map_file, mode)
+    if "killer" not in mode.lower():
+        player_stats = stats.get_player_stats(map_file, mode)
 
     # ---------- BUTTONS ----------
     back_btn = pygame.Rect(40, 40, 120, 50)
@@ -81,9 +96,14 @@ def player_stats_screen(username, map_file, mode):
             label = font.render(text, True, TEXT_COLOR)
         screen.blit(label, label.get_rect(center=rect.center))
 
-    def stat_item(label, value, x, y):
-        text = small_font.render(f"{label}: {value}", True, TEXT_COLOR)
-        screen.blit(text, (x, y))
+    def stat_item(label, value, x, y, center=False, is_killer=False):
+        used_font = killer_font if is_killer else small_font
+        text = used_font.render(f"{label}: {value}", True, TEXT_COLOR)
+        if center:
+            screen.blit(text, text.get_rect(center=(x, y)))
+        else:
+            screen.blit(text, (x, y))
+
 
     # ---------- LOOP ----------
     running = True
@@ -93,27 +113,37 @@ def player_stats_screen(username, map_file, mode):
         # ---------- BACK ----------
         draw_button(back_btn, "BACK")
 
-
         # ---------- STATS (2 COLUMNS × 3 ROWS) ----------
         start_y = 310
+        if "killer" in mode.lower():
+            start_y = 250
+            center_x = WIDTH // 2
+            killer_stats = stats.get_killer_stats()
 
-        # LEFT COLUMN
-        stat_item("Mode", mode.upper(), left_col_x, start_y)
-        stat_item("Games Played", player_stats["games_played"], left_col_x, start_y + row_gap)
-        stat_item("Games Won", player_stats["games_won"], left_col_x, start_y + row_gap * 2)
+            stat_item("Mode", mode.upper(), center_x, start_y, center=True, is_killer=True)
+            stat_item("Games Won", killer_stats.get("wins", 0), center_x, start_y + row_gap, center=True, is_killer=True)
+            stat_item("Games Lost", killer_stats.get("losses", 0), center_x, start_y + row_gap * 2, center=True, is_killer=True)
 
-        # RIGHT COLUMN
-        stat_item("Games Lost", player_stats["games_lost"], right_col_x, start_y)
 
-        best_time = (
-            f"{player_stats['best_time']:.2f}s"
-            if player_stats["best_time"]
-            else "—"
-        )
-        best_opponent = player_stats["best_opponent"] or "—"
+        else:
+            # LEFT COLUMN
+            stat_item("Mode", mode.upper(), left_col_x, start_y)
+            stat_item("Games Played", player_stats["games_played"], left_col_x, start_y + row_gap)
+            stat_item("Games Won", player_stats["games_won"], left_col_x, start_y + row_gap * 2)
 
-        stat_item("Best Time", best_time, right_col_x, start_y + row_gap)
-        stat_item("Best Opponent", best_opponent, right_col_x, start_y + row_gap * 2)
+            # RIGHT COLUMN
+            stat_item("Games Lost", player_stats["games_lost"], right_col_x, start_y)
+
+            best_time = (
+                f"{player_stats['best_time']:.2f}s"
+                if player_stats["best_time"]
+                else "—"
+            )
+            best_opponent = player_stats["best_opponent"] or "—"
+
+            stat_item("Best Time", best_time, right_col_x, start_y + row_gap)
+            stat_item("Best Opponent", best_opponent, right_col_x, start_y + row_gap * 2)
+
 
         # ---------- EVENTS ----------
         for event in pygame.event.get():

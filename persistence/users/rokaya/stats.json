@@ -13,6 +13,13 @@
             "games_lost": 1,
             "best_time": null,
             "best_opponent": null
+        },
+        "maps/map1.json|killer": {
+            "games_played": 1,
+            "games_won": 0,
+            "games_lost": 1,
+            "best_time": null,
+            "best_opponent": null
         }
     },
     "pet_stats": {

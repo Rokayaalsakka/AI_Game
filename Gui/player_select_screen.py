@@ -1,8 +1,8 @@
 import pygame
 import sys
 import os
-
-def player_select_screen(mode="killer"):
+from Gui.PlayerStatsScreen import player_stats_screen
+def player_select_screen(username, map_file, mode="killer"):
     pygame.init()
     pygame.mixer.init()
 
@@ -86,7 +86,7 @@ def player_select_screen(mode="killer"):
     left_btn = pygame.Rect(220, PLAYER_Y - 30, 60, 60)
     right_btn = pygame.Rect(920, PLAYER_Y - 30, 60, 60)
     choose_btn = pygame.Rect(WIDTH // 2 - 150, HEIGHT - 130, 300, 60)
-
+    stats_btn = pygame.Rect(40, HEIGHT - 90, 280, 60)  # adjust position/size
     def draw_button(rect, text):
         hovered = rect.collidepoint(pygame.mouse.get_pos())
         color = BTN_HOVER if hovered else BTN_COLOR
@@ -143,6 +143,8 @@ def player_select_screen(mode="killer"):
         draw_button(left_btn, "<")
         draw_button(right_btn, ">")
         draw_button(choose_btn, "CHOOSE")
+        draw_button(stats_btn, "PLAYER STATS") 
+
 
         # EVENTS
         for event in pygame.event.get():
@@ -162,6 +164,17 @@ def player_select_screen(mode="killer"):
                 if choose_btn.collidepoint(event.pos):
                     play_click()
                     return players[current]["id"]
-
+                if stats_btn.collidepoint(event.pos):
+                    play_click()
+                    if mode == "killer":
+                        map_file_for_stats = "maps/killermap1.png"
+                    else:
+                        map_file_for_stats = "maps/map1.json"  # adjust if you know the map
+                    # show stats for selected player
+                    player_stats_screen(
+                        username=username, 
+                        map_file=map_file_for_stats, 
+                        mode=mode
+                    )
         pygame.display.flip()
         clock.tick(60)

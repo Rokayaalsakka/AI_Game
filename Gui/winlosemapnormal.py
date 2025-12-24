@@ -2,10 +2,8 @@ def win_lose_map_screen(mode, map_file, map_cfg, player_won, pet_name, username)
     import pygame
     import os
 
-
-    
-
     pygame.init()
+    pygame.mixer.init()
     screen_width, screen_height = 1200, 650
     screen = pygame.display.set_mode((screen_width, screen_height))
     pygame.display.set_caption("Som3a Wal Asdeka2 - Result")
@@ -47,7 +45,14 @@ def win_lose_map_screen(mode, map_file, map_cfg, player_won, pet_name, username)
 
     # ---------- MESSAGE ----------
     message = "Congratulations! You Won!" if player_won else "Game Over! You Lost!"
-
+    # ---------- WIN SOUND (Wedding map only) ----------
+    if map_file == "maps/map1.json" and player_won:
+        try:
+            zaghrota_path = os.path.join(GUI_DIR, "Utilities", "zaghrota.mp3")
+            zaghrota_sound = pygame.mixer.Sound(zaghrota_path)
+            zaghrota_sound.play()
+        except:
+            print("Zaghrota sound not found")
     running = True
     while running:
         mouse_pos = pygame.mouse.get_pos()
@@ -79,6 +84,6 @@ def win_lose_map_screen(mode, map_file, map_cfg, player_won, pet_name, username)
 
         draw_button(back_btn_rect, "MAIN MENU")
         draw_button(exit_btn_rect, "QUIT")
-
+        pygame.mixer.music.stop()
         pygame.display.flip()
         clock.tick(60)

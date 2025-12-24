@@ -5,6 +5,7 @@ from Gui.PlayerScreen1 import player_screen
 from Gui.gameScreen import start_game
 from Gui.killerGame2 import start_killer_mode
 from Gui.RaceModeScreen import start_race_mode
+from Gui.player_select_screen import player_select_screen
 
 def main():
     # ---------- 1. LOGIN ----------
@@ -34,20 +35,27 @@ def main():
 
         # ---------- 4. START GAME OR PLAYER SCREEN ----------
         if mode == "killer":
-            # Killer mode starts immediately
-            result = start_killer_mode(
-                username=username,
-                map_file=map_file,
-                mode=mode,
-                ai_depth=3
-            )
 
-            # Handle internal restart/back logic from killer mode
-            if result == "EXIT":
-                return  # exit program
-            elif result in ["restart", "modes"]:
-                continue  # go back to mode selection
-            return
+            while True:  # 🔁 KILLER RESTART LOOP
+                player_id = player_select_screen(username,map_file,mode="killer")
+                if player_id is None:
+                    return
+
+                result = start_killer_mode(
+                    username=username,
+                    map_file=map_file,
+                    mode=mode,
+                    ai_depth=3,
+                    player_id=player_id
+                )
+
+                if result == "restart":
+                    continue          # 🔁 stays INSIDE killer loop
+
+                if result == "modes":
+                    break             # ⬅ exit killer loop → modes
+
+                return                # exit app
 
         elif mode == "race":
             pet_name = player_screen(username, map_file, mode)
