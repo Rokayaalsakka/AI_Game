@@ -5,14 +5,10 @@ class DFSPet(BasePet):
         super().__init__(name, graph, stats_manager)
 
     def suggest_next(self, start, goal):
-        """
-        Suggests the next node to move towards from start to goal using DFS.
-        """
         self.reset()
         came_from = {start: None}
         self.visited.add(start)
 
-        # DFS stack
         stack = [start]
 
         while stack:

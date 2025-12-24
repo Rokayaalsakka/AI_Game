@@ -7,11 +7,9 @@ def load_map(path):
 
     graph = Graph()
 
-    # Add nodes WITH positions
     for node_id, pos in data["nodes"].items():
         graph.add_node(node_id, pos["x"], pos["y"])
 
-    # Add edges
     for from_node, to_node, cost in data["edges"]:
         graph.add_edge(from_node, to_node, cost)
 

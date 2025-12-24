@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 class BaseObstacle(ABC):
     def __init__(self, graph, obstacle_type):
         self.graph = graph
-        self.type = obstacle_type   # <-- ADD THIS
+        self.type = obstacle_type  
 
     @abstractmethod
     def apply(self):

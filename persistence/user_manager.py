@@ -29,7 +29,6 @@ def initial_killer_stats():
     return {"wins": 0, "losses": 0}
 
 def initial_stats():
-    """Return full initial stats structure"""
     return {
         "player_stats": initial_player_stats(),
         "pet_stats": initial_pet_stats(),

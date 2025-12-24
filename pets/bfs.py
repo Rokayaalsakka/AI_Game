@@ -6,10 +6,6 @@ class BFSPet(BasePet):
         super().__init__(name, graph, stats_manager)
 
     def suggest_next(self, start, goal):
-        """
-        Suggests the next node to move towards from start to goal using BFS.
-        Dynamically adapts to blocked nodes.
-        """
         self.reset()  # clear visited & path
 
         from collections import deque

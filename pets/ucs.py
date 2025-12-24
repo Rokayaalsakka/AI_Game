@@ -6,11 +6,8 @@ class UCSPet(BasePet):
         super().__init__(name, graph, stats_manager)
 
     def suggest_next(self, start, goal):
-        """
-        Suggests the next node to move towards from start to goal using UCS.
-        """
         self.reset()
-        frontier = [(0, start)]  # Priority queue: (cost, node)
+        frontier = [(0, start)]  
         came_from = {start: None}
         cost_so_far = {start: 0}
 

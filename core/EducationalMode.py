@@ -33,7 +33,7 @@ class EducationalMode:
         print("6. IDA*")
         
         choice = input("Enter number (1-6): ").strip()
-        stats_manager = None  # replace if you have a stats manager
+        stats_manager = None 
 
         if choice == "1":
             return BFSPet(self.graph, stats_manager)

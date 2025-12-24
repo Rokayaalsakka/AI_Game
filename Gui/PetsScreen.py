@@ -22,16 +22,16 @@ SCREEN_HEIGHT = 650
 
 PET_SCREEN_CONFIG = {
     "maps/map.json": {
-        "bg_color": (23, 156, 255)   # blue
+        "bg_color": (23, 156, 255) 
     },
     "maps/map1.json": {
-        "bg_color": (255, 180, 200)  # wedding / pink
+        "bg_color": (255, 180, 200) 
     }
 }
 
 HOVER_BORDER = (255, 200, 100)
 NORMAL_BORDER = (80, 120, 180)
-BOX_COLOR = (0, 0, 0, 180)  # semi-transparent black for stat boxes
+BOX_COLOR = (0, 0, 0, 180)  
 TEXT_COLOR = (255, 255, 255)
 
 def pet_selection_window(username: str, mode: str, map_file: str):
@@ -92,7 +92,7 @@ def pet_selection_window(username: str, mode: str, map_file: str):
             f"Games Used: {pet_stats['games_used']}",
             f"Games Won: {pet_stats['games_won']}",
             f"Games Lost: {pet_stats['games_lost']}",
-            f"Best Time: {pet_stats['best_time'] or '-'}"
+            f"Best Time: {pet_stats['best_time']:.2g}" if pet_stats['best_time'] is not None else "Best Time: -"
         ]
 
         box_width = 280
@@ -134,7 +134,3 @@ def pet_selection_window(username: str, mode: str, map_file: str):
         clock.tick(60)
 
     return None
-
-# ---------------- RUN STANDALONE (FOR TESTING) ----------------
-if __name__ == "__main__":
-    pet_selection_window("test_user", "race")

@@ -7,7 +7,6 @@ def map_select_screen(mode="normal"):
     pygame.init()
     pygame.mixer.init()
 
-    # ---------- CLICK SOUND ----------
     click_sound = None
     try:
         click_sound = pygame.mixer.Sound(
@@ -58,7 +57,6 @@ def map_select_screen(mode="normal"):
     title_font = pygame.font.Font(font_path, 48)
     small_font = pygame.font.Font(font_path, 22)
 
-    # ---------- MAP DATA ----------
     # ---------- MAP DATA ----------
     if mode == "killer":
         maps = [
@@ -188,7 +186,7 @@ def map_select_screen(mode="normal"):
                 if choose_btn.collidepoint(event.pos):
                     play_click()
                     return maps[current]["file"]
-                if back_btn.collidepoint(event.pos):  # BACK button clicked
+                if back_btn.collidepoint(event.pos): 
                     play_click()
                     return None
 

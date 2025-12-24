@@ -18,14 +18,13 @@ def win_loss_screen(result, map_file=None, player_id=1):
     FONT_PATH = os.path.join("Gui", "Utilities", "PressStart2P-Regular.ttf")
 
     # ---------------- MAP TYPE DETECTION ----------------
-    map_key = "haunted"   # default
+    map_key = "haunted"  
     if "KillerMap1" in map_file:
         map_key = "haunted"
     elif "KillerMap2" in map_file:
         map_key = "zombie"
 
     # ---------------- BACKGROUND PICKING ----------------
-    # Put your actual filenames here (make them exist in Gui/Utilities/)
     BG_TABLE = {
         ("win",  "haunted", 1): "victory.png",
         ("win",  "haunted", 2): "victory_girl.png",
@@ -38,7 +37,7 @@ def win_loss_screen(result, map_file=None, player_id=1):
         ("lose", "zombie", 2):  "zombie_loss_girl.png",
     }
 
-    # fallback backgrounds if a specific one isn’t found
+    # fallback backgrounds 
     FALLBACK = {
         "win":  "victory.png",
         "lose": "loss.png"

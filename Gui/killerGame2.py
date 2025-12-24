@@ -19,10 +19,8 @@ COLOR_BTN  = (226, 90, 86)
 COLOR_TEXT = (255, 255, 255)
 COLOR_GOAL = (60, 255, 60)
 
-# Toggle with N key
 DEBUG_SHOW_NODES = False
 
-# ORIGINAL map image size (the JSON node coords are in this space)
 MAP_IMG_W, MAP_IMG_H = 1423, 902
 
 
@@ -69,7 +67,6 @@ def start_killer_mode(username, map_file, mode, ai_depth=3, player_id=1):
     back_btn = pygame.Rect(20, HEIGHT - 70, 140, 55)
 
     # ---------- MAP IMAGE PICK + ENEMY SPRITES PICK ----------
-    # IMPORTANT: use .lower() so it works with "maps/killerMap1.json" etc.
     mf = map_file.lower()
 
     if "killermap1" in mf:
@@ -81,7 +78,7 @@ def start_killer_mode(username, map_file, mode, ai_depth=3, player_id=1):
         ENEMY_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "zombie_standing.png")
         ENEMY_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "zombie_walking.png")
     else:
-        # fallback so map_image is ALWAYS set (fixes UnboundLocalError)
+        # fallback
         map_image = "KillerMap1.png"
         ENEMY_STAND_PATH = os.path.join(GUI_DIR, "Utilities", "killer_standing2.png")
         ENEMY_WALK_PATH  = os.path.join(GUI_DIR, "Utilities", "killer_walking2.png")
@@ -96,7 +93,6 @@ def start_killer_mode(username, map_file, mode, ai_depth=3, player_id=1):
     PLAYER_SIZE = 120
     PH = PLAYER_SIZE // 2
 
-    # "fatter" enemy: independent width/height
     ENEMY_W = 420
     ENEMY_H = 260
     ENEMY_HALF_W = ENEMY_W // 2
@@ -108,7 +104,6 @@ def start_killer_mode(username, map_file, mode, ai_depth=3, player_id=1):
     enemy_walk   = load(ENEMY_WALK_PATH,  (ENEMY_W, ENEMY_H))
 
     # ---------- COORDINATE CONVERSION ----------
-    # graph.nodes are in ORIGINAL image space (1423x902), scale to window (1200x650)
     def node_to_screen(n):
         x, y = graph.nodes[str(n)]["x"], graph.nodes[str(n)]["y"]
         sx = x * (WIDTH / MAP_IMG_W)

@@ -20,13 +20,13 @@ PET_IMAGES = {
     "Greedy Pet": "4.png", "IDA* Pet": "5.png", "UCS Pet": "6.png"
 }
 
-# ✅ MAP CONFIGURATIONS (Updated with music and assets)
+# MAP CONFIGURATIONS
 MAP_CONFIGS = {
     "maps/map.json": {
         "map_image": "map.png",
         "standing": "standing.png",
         "walking": "walking.png",
-        "music": "walking.mp3",  # Added music
+        "music": "walking.mp3",
         "spawn": (5815, 3803),
         "walkable_colors": {(76, 77, 77), (224, 217, 203)},
         "win_bg": "winningmap1.png",
@@ -36,7 +36,7 @@ MAP_CONFIGS = {
         "map_image": "WeddingMap.png",
         "standing": "weddingStanding.png",
         "walking": "weddingWalking.png",
-        "music": "wedding.mp3",  # Added music
+        "music": "wedding.mp3",
         "spawn": (3162, 3199),
         "walkable_colors": {(230, 210, 200), (200, 180, 170)},
         "win_bg": "winningmap2.png",
@@ -85,7 +85,7 @@ def start_race_mode(username, map_file, mode, pet_name):
     char_walk = pygame.transform.scale(pygame.image.load(os.path.join(GUI_DIR, 'Utilities', map_cfg["walking"])).convert_alpha(), (45, 45))
     pet_icon = pygame.transform.scale(pygame.image.load(os.path.join(GUI_DIR, "Utilities", PET_IMAGES[pet_name])).convert_alpha(), (50, 50))
 
-    # ✅ MUSIC INITIALIZATION
+    # MUSIC INITIALIZATION
     music_loaded = False
     music_path = os.path.join(GUI_DIR, "Utilities", map_cfg["music"])
     if os.path.exists(music_path):
@@ -159,7 +159,7 @@ def start_race_mode(username, map_file, mode, pet_name):
                 player_pos = next_pos
                 is_moving = True
 
-        # ✅ MUSIC & BACKGROUND FLASH LOGIC
+        # MUSIC & BACKGROUND FLASH LOGIC
         if is_moving:
             if music_loaded and not music_is_playing:
                 pygame.mixer.music.unpause()

@@ -31,10 +31,10 @@ class ObstacleManager:
         self.graph = graph
         self.player_pos = player_pos
         self.goal_node = goal_node
-        self.images = images  # store images here
+        self.images = images  
         self.obstacles = []
         self.last_spawn_time = 0
-        self.spawn_cooldown = 3.0  # seconds
+        self.spawn_cooldown = 3.0  
 
     # ---------------- UTILITIES ----------------
     def distance_xy(self, x1, y1, x2, y2):

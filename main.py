@@ -8,6 +8,7 @@ from Gui.RaceModeScreen import start_race_mode
 from Gui.player_select_screen import player_select_screen
 
 def main():
+    # ---------- 1. LOGIN SCREEN ----------
     username = login_screen()
     if not username:
         print("Login cancelled.")
@@ -15,6 +16,7 @@ def main():
 
     print(f"Logged in as: {username}")
 
+    # ---------- 2. MODE SELECTION ----------
     while True:
         mode = modes_screen()
         if not mode:
@@ -34,7 +36,7 @@ def main():
         # ---------- 4. START GAME OR PLAYER SCREEN ----------
         if mode == "killer":
 
-            while True:  # 🔁 KILLER RESTART LOOP
+            while True:  # KILLER RESTART LOOP
                 player_id = player_select_screen(username,map_file,mode="killer")
                 if player_id is None:
                     return
@@ -48,12 +50,12 @@ def main():
                 )
 
                 if result == "restart":
-                    continue          # 🔁 stays INSIDE killer loop
+                    continue       
 
                 if result == "modes":
-                    break             # ⬅ exit killer loop → modes
+                    break         
 
-                return                # exit app
+                return            
 
         elif mode == "race":
             pet_name = player_screen(username, map_file, mode)

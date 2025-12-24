@@ -1,10 +1,10 @@
 import math
 import heapq
-from pets.base_pet import BasePet  # assuming same base class
+from pets.base_pet import BasePet  
 
 class GreedyPet(BasePet):
     def __init__(self, graph, stats_manager, goal):
-        super().__init__("Greedy", graph, stats_manager)  # proper super constructor call
+        super().__init__("Greedy", graph, stats_manager)  
         self.goal = goal  # store goal
 
     def heuristic(self, node):

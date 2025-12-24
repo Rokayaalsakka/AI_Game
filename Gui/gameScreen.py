@@ -29,7 +29,6 @@ OBSTACLE_IMAGES = {
     "construction": pygame.image.load(os.path.join(GUI_DIR, "Utilities", "construction.png")).convert_alpha()
 }
 
-# optionally resize images
 for kind in OBSTACLE_IMAGES:
     OBSTACLE_IMAGES[kind] = pygame.transform.scale(OBSTACLE_IMAGES[kind], (80, 80))
 
@@ -227,16 +226,16 @@ def start_game(username, map_file, mode, pet_name):
 
         r, g, b = img.get_at((map_x, map_y))[:3]
 
-        # 1️⃣ Explicit map-defined walkable colors
+        # Explicit map-defined walkable colors
         if (r, g, b) in walkable_colors:
             return True
 
-        # 2️⃣ Existing gray-road logic (UNCHANGED)
+        #  gray-road logic
         gray_tolerance = 18
         if abs(r - g) <= gray_tolerance and abs(r - b) <= gray_tolerance:
             return True
 
-        # 3️⃣ Existing brightness logic (UNCHANGED)
+        # brightness logic
         brightness = (r + g + b) / 3
         if brightness > 180:
             return True
@@ -330,7 +329,6 @@ def start_game(username, map_file, mode, pet_name):
                     player_won=False,
                     time_taken=time_taken
                 )
-                #pygame.quit()
                 return
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if back_btn_rect.collidepoint(event.pos):
@@ -346,7 +344,7 @@ def start_game(username, map_file, mode, pet_name):
                     )
                     # Open win/lose screen with lose background
                     map_cfg = MAP_CONFIGS.get(map_file, DEFAULT_MAP)
-                    from Gui.winlosemapnormal import win_lose_map_screen  # <-- import your screen
+                    from Gui.winlosemapnormal import win_lose_map_screen
                     pygame.mixer.music.stop() 
                     result = win_lose_map_screen(
                         mode=mode,
@@ -383,7 +381,7 @@ def start_game(username, map_file, mode, pet_name):
         if move_vec.length() > 0:
             next_pos = player_pos + move_vec.normalize() * speed
             blocked = False
-            player_rect = pygame.Rect(next_pos.x - 25, next_pos.y - 25, 50, 50)  # player size 50x50
+            player_rect = pygame.Rect(next_pos.x - 25, next_pos.y - 25, 50, 50) 
             for obs in obstacle_manager.obstacles:
                 if player_rect.colliderect(obs.rect):
                     blocked = True
@@ -430,7 +428,6 @@ def start_game(username, map_file, mode, pet_name):
         pet_message = None
         if not is_moving:
             pet_message = PetRecommendations.next_step_recommendation(pet_ai, graph, current_node, goal)
-        # pet_current is already the static pet image, no need to change it
 
 
         # -------- MUSIC & FLASH --------
@@ -477,8 +474,6 @@ def start_game(username, map_file, mode, pet_name):
         # BLIT GAME VIEW
         main_screen.blit(game_view, (view_x, view_y))
         pygame.draw.rect(main_screen, COLOR_VIEWPORT_BORDER, (view_x - 2, view_y - 2, view_w + 4, view_h + 4), 3)
-        #main_screen.blit(coord_font.render(f"X: {int(player_pos.x)}", True, COLOR_TEXT_UI), (screen_width - 250, 150))
-        #main_screen.blit(coord_font.render(f"Y: {int(player_pos.y)}", True, COLOR_TEXT_UI), (screen_width - 250, 200))
         
         btn_col = COLOR_BTN_HOVER if view_btn_rect.collidepoint(mouse_pos) else COLOR_BTN
         pygame.draw.rect(main_screen, btn_col, view_btn_rect, border_radius=10)
@@ -559,11 +554,11 @@ def start_game(username, map_file, mode, pet_name):
                 obs_ratio_y = obs.y / world_h
                 pygame.draw.rect(
                     main_screen,
-                    (255, 0, 0),  # Red color for obstacles
+                    (255, 0, 0),
                     (
                         int(map_pos[0] + obs_ratio_x * overlay_map_img.get_width() - 5),
                         int(map_pos[1] + obs_ratio_y * overlay_map_img.get_height() - 5),
-                        10, 10  # size of obstacle dot
+                        10, 10  
                     )
                 )
 
@@ -581,9 +576,6 @@ def start_game(username, map_file, mode, pet_name):
                 )
             )
 
-
-            
-        # Update display
         pygame.display.flip()
         clock.tick(60)
 

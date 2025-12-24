@@ -6,7 +6,7 @@ class Graph:
         self.adjacency_list = {}
         self.original_edges = {}
         self.node_positions = {}
-        self.nodes = {}  # <-- add this
+        self.nodes = {}  
         self.start = None
         self.goal = None
 
@@ -17,7 +17,7 @@ class Graph:
         
         if x is not None and y is not None:
             self.node_positions[node] = (x, y)
-            self.nodes[node] = {"x": x, "y": y}  # <-- also update nodes dict
+            self.nodes[node] = {"x": x, "y": y}  
 
     def add_edge(self, from_node, to_node, cost=1):
         self.adjacency_list[from_node].append((to_node, cost))
@@ -79,7 +79,6 @@ class Graph:
 
         # --- Edges ---
         for edge in data["edges"]:
-            # Your JSON uses lists: [from_node, to_node, cost]
             from_node, to_node = edge[0], edge[1]
             cost = edge[2] if len(edge) > 2 else 1
             self.add_edge(from_node, to_node, cost)
@@ -89,13 +88,6 @@ class Graph:
         self.goal = data.get("goal")
         
     def has_path_avoiding(self, blocked_positions):
-        """
-        Check if a path exists from start to goal while avoiding blocked_positions.
-        blocked_positions: set of (x, y) coordinates of obstacles
-        Returns True if a path exists, False otherwise.
-        """
-
-
         if self.start is None or self.goal is None:
             return False
 

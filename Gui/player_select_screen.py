@@ -6,7 +6,6 @@ def player_select_screen(username, map_file, mode="killer"):
     pygame.init()
     pygame.mixer.init()
 
-    # ---------- CLICK SOUND ----------
     click_sound = None
     try:
         click_sound = pygame.mixer.Sound(
@@ -24,7 +23,7 @@ def player_select_screen(username, map_file, mode="killer"):
     pygame.display.set_caption("Choose Player")
     clock = pygame.time.Clock()
 
-    # ---------- THEME (same as killer map screen) ----------
+    # ---------- THEME ----------
     BG_IMAGE = "KillerBackgroundMap.png"
     TITLE_COLOR = (200, 30, 30)
     BTN_COLOR = (150, 0, 0)
@@ -73,8 +72,8 @@ def player_select_screen(username, map_file, mode="killer"):
         scale = target_h / h
         return pygame.transform.scale(img, (int(w * scale), int(h * scale)))
 
-    MAIN_H = 360   # fills center nicely
-    SIDE_H = 260   # side preview size
+    MAIN_H = 360 
+    SIDE_H = 260  
 
     for p in players:
         p["main"] = scale_by_height(p["image"], MAIN_H)
@@ -86,7 +85,7 @@ def player_select_screen(username, map_file, mode="killer"):
     left_btn = pygame.Rect(220, PLAYER_Y - 30, 60, 60)
     right_btn = pygame.Rect(920, PLAYER_Y - 30, 60, 60)
     choose_btn = pygame.Rect(WIDTH // 2 - 150, HEIGHT - 130, 300, 60)
-    stats_btn = pygame.Rect(40, HEIGHT - 90, 280, 60)  # adjust position/size
+    stats_btn = pygame.Rect(40, HEIGHT - 90, 280, 60) 
     def draw_button(rect, text):
         hovered = rect.collidepoint(pygame.mouse.get_pos())
         color = BTN_HOVER if hovered else BTN_COLOR
@@ -123,17 +122,10 @@ def player_select_screen(username, map_file, mode="killer"):
         right_rect = right_img.get_rect(center=(center_x + spacing, PLAYER_Y))
         screen.blit(right_img, right_rect)
 
-        # DARKEN SIDES
-        #overlay = pygame.Surface(left_img.get_size(), pygame.SRCALPHA)
-        #overlay.fill((0, 0, 0, 120))
-        #screen.blit(overlay, left_rect)
-        #screen.blit(overlay, right_rect)
-
         # CENTER PLAYER
         center_img = players[current]["main"]
         center_rect = center_img.get_rect(center=(center_x, PLAYER_Y))
         screen.blit(center_img, center_rect)
-       # pygame.draw.rect(screen, BORDER_COLOR, center_rect, 4)
 
         # PLAYER NAME
         name_text = small_font.render(players[current]["name"], True, TEXT_COLOR)
@@ -169,7 +161,7 @@ def player_select_screen(username, map_file, mode="killer"):
                     if mode == "killer":
                         map_file_for_stats = "maps/killermap1.png"
                     else:
-                        map_file_for_stats = "maps/map1.json"  # adjust if you know the map
+                        map_file_for_stats = "maps/map1.json"
                     # show stats for selected player
                     player_stats_screen(
                         username=username, 

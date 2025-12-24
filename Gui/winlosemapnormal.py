@@ -12,8 +12,8 @@ def win_lose_map_screen(mode, map_file, map_cfg, player_won, pet_name, username)
 
     # ---------- FONT ----------
     font_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Utilities", "PressStart2P-Regular.ttf")
-    font = pygame.font.Font(font_path, 36)  # message font
-    font_small = pygame.font.Font(font_path, 16) # button font
+    font = pygame.font.Font(font_path, 36) 
+    font_small = pygame.font.Font(font_path, 16) 
 
     GUI_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -33,19 +33,19 @@ def win_lose_map_screen(mode, map_file, map_cfg, player_won, pet_name, username)
     exit_btn_rect = pygame.Rect(center_x, start_y + button_h + gap, button_w, button_h)
 
 # ---------- BUTTON COLORS ----------
-    if map_file == "maps/map1.json":  # Wedding map
-        COLOR_BTN = (254, 225, 77)       # yellow
-        COLOR_BTN_HOVER = (255, 255, 150)  # lighter yellow on hover
+    if map_file == "maps/map1.json": 
+        COLOR_BTN = (254, 225, 77)     
+        COLOR_BTN_HOVER = (255, 255, 150)  
     else:
         COLOR_BTN = (226, 90, 86)
         COLOR_BTN_HOVER = (240, 110, 105)
 
     COLOR_TEXT = (255, 255, 255) 
-    MESSAGE_COLOR = (254, 225, 77) # yellow
+    MESSAGE_COLOR = (254, 225, 77) 
 
     # ---------- MESSAGE ----------
     message = "Congratulations! You Won!" if player_won else "Game Over! You Lost!"
-    # ---------- WIN SOUND (Wedding map only) ----------
+    # ---------- WIN SOUND ----------
     if map_file == "maps/map1.json" and player_won:
         try:
             zaghrota_path = os.path.join(GUI_DIR, "Utilities", "zaghrota.mp3")

@@ -14,7 +14,7 @@ class PetRecommendations:
         elif y2 < y1:
             return "up"
         else:
-            return "here"  # same spot (rare)
+            return "here" 
 
     @staticmethod
     def next_step_recommendation(pet, graph, current, goal):

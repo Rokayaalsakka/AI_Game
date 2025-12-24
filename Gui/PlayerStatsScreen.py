@@ -7,21 +7,21 @@ from stats.stats_manager import StatsManager
 PLAYER_SCREEN_CONFIG = {
     "maps/map.json": {
         "background": "PlayerScreen1Background.png",
-        "text_color": (255, 215, 0),   # Yellow
+        "text_color": (255, 215, 0),  
         "row_gap": 70,
         "left_col_offset": -380,
         "right_col_offset": 120
     },
     "maps/map1.json": {
         "background": "weddingplayerbackground.png",
-        "text_color": (220, 50, 50),   # Red
+        "text_color": (220, 50, 50),  
         "row_gap": 70,
         "left_col_offset": -420,
         "right_col_offset": 160
     },
     "maps/killermap1.png": {
         "background": "KillerBackgroundMap.png",
-        "text_color": (220, 50, 50),  # Red
+        "text_color": (220, 50, 50), 
         "row_gap": 80,
         "left_col_offset": -400,
         "right_col_offset": 140,
@@ -42,13 +42,13 @@ def player_stats_screen(username, map_file, mode):
 
     # ---------- BUTTON COLORS ----------
     if mode.lower() == "killer":
-        BTN_COLOR = (200, 30, 30)        # Red
-        BTN_HOVER = (255, 60, 60)        # Lighter red when hovered
+        BTN_COLOR = (200, 30, 30)        
+        BTN_HOVER = (255, 60, 60)        
     else:
-        BTN_COLOR = (226, 90, 86)        # Default
+        BTN_COLOR = (226, 90, 86)        
         BTN_HOVER = (240, 110, 105)
     BORDER_COLOR = (255, 255, 255)
-    BACK_TEXT_COLOR = (255, 255, 255)  # white
+    BACK_TEXT_COLOR = (255, 255, 255) 
 
     # ---------- LOAD MAP CONFIG ----------
     map_cfg = PLAYER_SCREEN_CONFIG.get(
@@ -59,7 +59,6 @@ def player_stats_screen(username, map_file, mode):
     TEXT_COLOR = map_cfg.get("text_color", (255, 215, 0))
     row_gap = map_cfg.get("row_gap", 70)
 
-    # 🔧 THESE CONTROL COLUMN DISTANCE (CHANGE FREELY)
     left_col_x = WIDTH // 2 + map_cfg.get("left_col_offset", -380)
     right_col_x = WIDTH // 2 + map_cfg.get("right_col_offset", 120)
 
@@ -73,7 +72,7 @@ def player_stats_screen(username, map_file, mode):
     font_path = os.path.join("Gui", "Utilities", "PressStart2P-Regular.ttf")
     font = pygame.font.Font(font_path, 20)
     small_font = pygame.font.Font(font_path, 14)
-    killer_font = pygame.font.Font(font_path, 32)  # <-- BIGGER font for killer mode
+    killer_font = pygame.font.Font(font_path, 32)
     # ---------- LOAD STATS ----------
     stats = StatsManager(username)
     if "killer" not in mode.lower():
@@ -113,7 +112,7 @@ def player_stats_screen(username, map_file, mode):
         # ---------- BACK ----------
         draw_button(back_btn, "BACK")
 
-        # ---------- STATS (2 COLUMNS × 3 ROWS) ----------
+        # ---------- STATS  ----------
         start_y = 310
         if "killer" in mode.lower():
             start_y = 250

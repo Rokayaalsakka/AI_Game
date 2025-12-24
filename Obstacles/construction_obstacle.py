@@ -2,7 +2,7 @@ from Obstacles.base_obstacle import BaseObstacle
 
 class ConstructionObstacle(BaseObstacle):
     def __init__(self, graph, u, v):
-        super().__init__(graph, "construction")   # <-- EDIT
+        super().__init__(graph, "construction")   
         self.u = u
         self.v = v
 
@@ -10,7 +10,7 @@ class ConstructionObstacle(BaseObstacle):
         self.graph.increase_cost(self.u, self.v, extra_cost=100)
 
     def clear(self):
-        pass  # permanent
+        pass  
 
-    def affected_nodes(self):                     # <-- ADD
+    def affected_nodes(self):               
         return {self.u, self.v}

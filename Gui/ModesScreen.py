@@ -140,7 +140,3 @@ def modes_screen():
 
         pygame.display.flip()
         clock.tick(60)
-
-# ---------- TEST ----------
-if __name__ == "__main__":
-    print("Selected:", modes_screen())

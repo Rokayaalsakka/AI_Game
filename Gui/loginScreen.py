@@ -119,15 +119,14 @@ def login_screen():
                                 if login_user(user_text, pass_text): 
                                     if start_jingle: start_jingle.fadeout(1000)
                                     login_msg = "SUCCESS!"
-                                    return user_text  # return the logged-in username
+                                    return user_text 
                                 else: 
                                     login_msg = "WRONG DETAILS"
                             else:                    
                                 if signup_user(user_text, pass_text): 
                                     if start_jingle: start_jingle.fadeout(1000)
-                                    # Automatically log the user in after signup
                                     if login_user(user_text, pass_text):
-                                        return user_text  # start the game immediately
+                                        return user_text
                                     else:
                                         login_msg = "ERROR LOGGING IN"
                                 else: 
