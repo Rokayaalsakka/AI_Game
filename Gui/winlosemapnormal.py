@@ -53,6 +53,13 @@ def win_lose_map_screen(mode, map_file, map_cfg, player_won, pet_name, username)
             zaghrota_sound.play()
         except:
             print("Zaghrota sound not found")
+    if map_file == "maps/map1.json" and not player_won:
+        try:
+            breakup_path = os.path.join(GUI_DIR, "Utilities", "LoseSoundWedding.mp3")
+            breakup_sound = pygame.mixer.Sound(breakup_path)
+            breakup_sound.play()
+        except:
+            print("breakup sound not found")
     running = True
     while running:
         mouse_pos = pygame.mouse.get_pos()

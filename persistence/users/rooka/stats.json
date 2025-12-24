@@ -22,9 +22,9 @@
             "best_opponent": "BFS Pet"
         },
         "maps/map1.json|race": {
-            "games_played": 3,
+            "games_played": 4,
             "games_won": 1,
-            "games_lost": 2,
+            "games_lost": 3,
             "best_time": 22.382004737854004,
             "best_opponent": "BFS Pet"
         },
@@ -38,8 +38,8 @@
     },
     "pet_stats": {
         "BFS Pet|race": {
-            "games_used": 9,
-            "games_won": 7,
+            "games_used": 10,
+            "games_won": 8,
             "games_lost": 2,
             "best_time": 20.283984661102295
         }
