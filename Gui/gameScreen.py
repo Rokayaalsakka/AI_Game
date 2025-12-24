@@ -477,8 +477,8 @@ def start_game(username, map_file, mode, pet_name):
         # BLIT GAME VIEW
         main_screen.blit(game_view, (view_x, view_y))
         pygame.draw.rect(main_screen, COLOR_VIEWPORT_BORDER, (view_x - 2, view_y - 2, view_w + 4, view_h + 4), 3)
-        main_screen.blit(coord_font.render(f"X: {int(player_pos.x)}", True, COLOR_TEXT_UI), (screen_width - 250, 150))
-        main_screen.blit(coord_font.render(f"Y: {int(player_pos.y)}", True, COLOR_TEXT_UI), (screen_width - 250, 200))
+        #main_screen.blit(coord_font.render(f"X: {int(player_pos.x)}", True, COLOR_TEXT_UI), (screen_width - 250, 150))
+        #main_screen.blit(coord_font.render(f"Y: {int(player_pos.y)}", True, COLOR_TEXT_UI), (screen_width - 250, 200))
         
         btn_col = COLOR_BTN_HOVER if view_btn_rect.collidepoint(mouse_pos) else COLOR_BTN
         pygame.draw.rect(main_screen, btn_col, view_btn_rect, border_radius=10)

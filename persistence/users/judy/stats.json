@@ -1,18 +1,18 @@
 {
     "player_stats": {
         "maps/map.json|educational": {
-            "games_played": 39,
-            "games_won": 11,
-            "games_lost": 28,
+            "games_played": 41,
+            "games_won": 12,
+            "games_lost": 29,
             "best_time": 27.317168951034546,
             "best_opponent": "BFS Pet"
         },
         "maps/map.json|race": {
-            "games_played": 8,
-            "games_won": 5,
-            "games_lost": 3,
-            "best_time": 21.4,
-            "best_opponent": "A* Pet"
+            "games_played": 11,
+            "games_won": 6,
+            "games_lost": 5,
+            "best_time": 19.36388325691223,
+            "best_opponent": "BFS Pet"
         },
         "maps/map1.json|killer": {
             "games_played": 4,
@@ -22,19 +22,26 @@
             "best_opponent": null
         },
         "maps/map1.json|educational": {
-            "games_played": 16,
-            "games_won": 7,
+            "games_played": 17,
+            "games_won": 8,
             "games_lost": 9,
             "best_time": 14.44628095626831,
+            "best_opponent": "BFS Pet"
+        },
+        "maps/map1.json|race": {
+            "games_played": 1,
+            "games_won": 1,
+            "games_lost": 0,
+            "best_time": 49.57632827758789,
             "best_opponent": "BFS Pet"
         }
     },
     "pet_stats": {
         "BFS Pet|race": {
-            "games_used": 4,
-            "games_won": 1,
-            "games_lost": 3,
-            "best_time": 26.2
+            "games_used": 8,
+            "games_won": 3,
+            "games_lost": 5,
+            "best_time": 19.36388325691223
         },
         "DFS Pet|race": {
             "games_used": 4,
@@ -62,7 +69,7 @@
         }
     },
     "killer_stats": {
-        "wins": 2,
+        "wins": 3,
         "losses": 1
     }
 }

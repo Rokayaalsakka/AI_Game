@@ -100,7 +100,7 @@ class ObstacleManager:
         selected_node = random.choice(available_nodes)
         x, y = self.node_to_world(selected_node)
         obstacle_type = random.choice(["bees", "car", "construction"])
-        duration = 5 if obstacle_type == "bees" else 12 if obstacle_type == "car" else None
+        duration = 10 if obstacle_type == "bees" else 20 if obstacle_type == "car" else None
 
         obs = Obstacle(x, y, obstacle_type, self.images[obstacle_type], road_width=80, road_height=80, duration=duration)
         self.obstacles.append(obs)
